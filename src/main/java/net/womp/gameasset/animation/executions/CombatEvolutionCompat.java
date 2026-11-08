@@ -39,6 +39,9 @@ public class  CombatEvolutionCompat implements ICompatModule {
         event.registerExecutionByItem(WeaponsOfMinecraft.identifier("blackstar"), CapabilityItem.Styles.TWO_HAND,
                 WOMPExecutionTypes.BLACKSTAR);
 
+        event.registerExecutionByItem(WeaponsOfMinecraft.identifier("nova"), CapabilityItem.Styles.TWO_HAND,
+                WOMPExecutionTypes.NOVA);
+
 
 
     }

@@ -9,6 +9,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.womp.WomPLUS;
 import net.womp.gameasset.animation.WOMPAnimations;
 import net.womp.world.capabilities.item.WOMPWeaponCategories;
+import reascer.wom.gameasset.animations.weapons.AnimsNova;
 import reascer.wom.world.item.WOMItems;
 import yesman.epicfight.api.client.forgeevent.WeaponCategoryIconRegisterEvent;
 import yesman.epicfight.api.forgeevent.SkillBuildEvent;
@@ -29,8 +30,13 @@ public class EpicFightSkillCompat {
     public static void onGuardSkillCreate(SkillBuildEvent.ModRegistryWorker.SkillCreateEvent<GuardSkill.Builder> event) {
         if (event.getRegistryName().equals(ResourceLocation.fromNamespaceAndPath("epicfight", "guard"))) {
             GuardSkill.Builder builder = event.getSkillBuilder();
+
             builder.addGuardMotion(WOMPWeaponCategories.EVIL_TACHI, (item, player) -> WOMPAnimations.EVIL_ODACHI_GUARD_HIT)
             .addGuardBreakMotion(WOMPWeaponCategories.EVIL_TACHI, (item, player) -> WOMPAnimations.EVIL_ODACHI_NEUTRALIZED);
+
+            builder.addGuardMotion(WOMPWeaponCategories.NOVA, (item, player) -> AnimsNova.NOVA_GUARD_HIT_1)
+                    .addGuardMotion(WOMPWeaponCategories.NOVA, (item, player) -> AnimsNova.NOVA_GUARD_HIT_2)
+                    .addGuardBreakMotion(WOMPWeaponCategories.NOVA, (item, player) -> Animations.BIPED_COMMON_NEUTRALIZED);
 
             builder.addGuardMotion(WOMPWeaponCategories.WOM_GREATAXE, (item, player) -> WOMPAnimations.GREATAXE_ONEHAND_GUARD_HIT)
                     .addGuardBreakMotion(WOMPWeaponCategories.WOM_GREATAXE, (item, player) -> Animations.GREATSWORD_GUARD_BREAK);
@@ -53,6 +59,10 @@ public class EpicFightSkillCompat {
             builder.addGuardMotion(WOMPWeaponCategories.WOM_GREATAXE, (item, player) -> WOMPAnimations.GREATAXE_ONEHAND_GUARD_HIT)
                     .addGuardBreakMotion(WOMPWeaponCategories.WOM_GREATAXE, (item, player) -> Animations.GREATSWORD_GUARD_BREAK);
 
+            builder.addGuardMotion(WOMPWeaponCategories.NOVA, (item, player) -> AnimsNova.NOVA_GUARD_HIT_1)
+                    .addGuardMotion(WOMPWeaponCategories.NOVA, (item, player) -> AnimsNova.NOVA_GUARD_HIT_2)
+                    .addGuardBreakMotion(WOMPWeaponCategories.NOVA, (item, player) -> Animations.BIPED_COMMON_NEUTRALIZED);
+
             builder.addGuardMotion(WOMPWeaponCategories.BLACKSTAR, (item, player) -> WOMPAnimations.BLACKSTAR_GUARD_HIT)
                     .addGuardBreakMotion(WOMPWeaponCategories.BLACKSTAR, (item, player) -> WOMPAnimations.BLACKSTAR_NEUTRALIZED);
 
@@ -66,6 +76,7 @@ public class EpicFightSkillCompat {
         if (event.getRegistryName().equals(ResourceLocation.fromNamespaceAndPath("epicfight","swordmaster"))) {
             SwordmasterSkill.Builder builder = event.getSkillBuilder();
             builder.addAvailableWeaponCategory(WOMPWeaponCategories.HOLLOW_LONGSWORD);
+            builder.addAvailableWeaponCategory(WOMPWeaponCategories.NOVA);
             builder.addAvailableWeaponCategory(WOMPWeaponCategories.EVIL_TACHI);
         }
     }
@@ -79,6 +90,12 @@ public class EpicFightSkillCompat {
 
             builder.addGuardMotion(WOMPWeaponCategories.BLACKSTAR, (item, player) -> WOMPAnimations.BLACKSTAR_GUARD_HIT)
                     .addGuardBreakMotion(WOMPWeaponCategories.BLACKSTAR, (item, player) -> WOMPAnimations.BLACKSTAR_NEUTRALIZED);
+
+            builder.addGuardMotion(WOMPWeaponCategories.NOVA, (item, player) -> AnimsNova.NOVA_GUARD_HIT_1)
+                    .addGuardMotion(WOMPWeaponCategories.NOVA, (item, player) -> AnimsNova.NOVA_GUARD_HIT_2)
+                    .addGuardBreakMotion(WOMPWeaponCategories.NOVA, (item, player) -> Animations.BIPED_COMMON_NEUTRALIZED)
+                    .addAdvancedGuardMotion(WOMPWeaponCategories.NOVA, (item, player) -> List.of(Animations.LONGSWORD_GUARD_ACTIVE_HIT1, Animations.LONGSWORD_GUARD_ACTIVE_HIT1, Animations.SWORD_GUARD_ACTIVE_HIT3,Animations.SWORD_GUARD_ACTIVE_HIT1));
+            ;
 
 
             builder.addGuardMotion(WOMPWeaponCategories.EVIL_TACHI, (item, player) -> WOMPAnimations.EVIL_ODACHI_GUARD_HIT)
@@ -96,6 +113,7 @@ public class EpicFightSkillCompat {
     public static void onIconCreate(WeaponCategoryIconRegisterEvent icon){
         icon.registerCategory(WOMPWeaponCategories.EVIL_TACHI, new ItemStack(WOMItems.EVIL_TACHI.get()));
         icon.registerCategory(WOMPWeaponCategories.HOLLOW_LONGSWORD, new ItemStack(WOMItems.HOLLOW_LONGSWORD.get()));
+        icon.registerCategory(WOMPWeaponCategories.NOVA, new ItemStack(WOMItems.NOVA.get()));
         icon.registerCategory(WOMPWeaponCategories.BLACKSTAR, new ItemStack(WOMItems.BLACKSTAR.get()));
         icon.registerCategory(WOMPWeaponCategories.WOM_GREATAXE, new ItemStack(WOMItems.IRON_GREATAXE.get()));
 

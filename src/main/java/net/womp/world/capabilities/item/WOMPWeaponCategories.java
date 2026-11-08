@@ -6,6 +6,7 @@ import yesman.epicfight.world.capabilities.item.WeaponCategory;
 
 public enum WOMPWeaponCategories implements WeaponCategory {
     WOM_GREATAXE,
+    NOVA,
     HOLLOW_LONGSWORD,
     BLACKSTAR,
     EVIL_TACHI;

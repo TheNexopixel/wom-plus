@@ -20,4 +20,9 @@ public class WOMPExecutionTypes {
             WOMPExecutions.BLACKSTAR_EXECUTED,
             new Vec3(2.55, 0.0F, 0.0F), 0.0F, 100
     );
+    public static final ExecutionTypeManager.Type NOVA = new ExecutionTypeManager.Type(
+            WOMPExecutions.NOVA_EXECUTE,
+            WOMPExecutions.NOVA_EXECUTED,
+            new Vec3(2.55, 0.0F, 0.0F), 0.0F, 70
+    );
 }

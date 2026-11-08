@@ -10,8 +10,11 @@ import net.womp.client.particle.WomPlusParticles;
 import net.womp.gameasset.animation.WOMPAnimations;
 import net.womp.gameasset.animation.WOMPCollider;
 import net.womp.skill.WOMPSkills;
+import reascer.wom.gameasset.WOMAnimations;
 import reascer.wom.gameasset.WOMSkills;
 import reascer.wom.gameasset.animations.weapons.AnimsBlackstar;
+import reascer.wom.gameasset.animations.weapons.AnimsNova;
+import reascer.wom.gameasset.animations.weapons.AnimsRuine;
 import reascer.wom.gameasset.colliders.WOMWeaponColliders;
 import yesman.epicfight.api.animation.LivingMotions;
 import yesman.epicfight.api.forgeevent.WeaponCapabilityPresetRegistryEvent;
@@ -114,6 +117,48 @@ public class WOMPCapabilites {
                     .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.RUN, AnimsBlackstar.BLACKSTAR_RUN)
                     .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.BLOCK, WOMPAnimations.BLACKSTAR_GUARD);
 
+    public static final Function<Item, CapabilityItem.Builder> NOVA = (item) ->
+            WeaponCapability.builder()
+                    .category(WOMPWeaponCategories.NOVA)
+                    .weaponCombinationPredicator((entityPatch) -> EpicFightCapabilities.getItemStackCapability(entityPatch.getOriginal().getOffhandItem()).getWeaponCategory() == WOMPWeaponCategories.NOVA)
+                    .styleProvider((pp) -> CapabilityItem.Styles.TWO_HAND)
+                    .collider(WOMWeaponColliders.NOVA)
+                    .styleProvider((pp) ->
+                            pp.getHoldingItemCapability(InteractionHand.OFF_HAND).getWeaponCategory() == WOMPWeaponCategories.NOVA ? CapabilityItem.Styles.TWO_HAND : CapabilityItem.Styles.ONE_HAND)
+                    .swingSound(EpicFightSounds.WHOOSH.get())
+                    .hitParticle(EpicFightParticles.HIT_BLADE.get())
+                    .hitSound(EpicFightSounds.BLADE_HIT.get())
+                    .canBePlacedOffhand(true)
+                    .innateSkill(CapabilityItem.Styles.ONE_HAND, ip -> WOMPSkills.ASTRAL_ACCELERATION)
+                    .innateSkill(CapabilityItem.Styles.TWO_HAND, ip -> WOMSkills.FLASH_MUTILATION)
+
+                    .newStyleCombo(CapabilityItem.Styles.ONE_HAND,
+                            WOMPAnimations.NOVA_ONEHAND_AUTO1,
+                            WOMPAnimations.NOVA_ONEHAND_AUTO2,
+                            WOMPAnimations.NOVA_ONEHAND_AUTO3,
+                            WOMPAnimations.NOVA_ONEHAND_AUTO4,
+                            WOMPAnimations.NOVA_ONEHAND_DASH,
+                            WOMPAnimations.NOVA_ONEHAND_AIRSLASH)
+
+
+                    .newStyleCombo(CapabilityItem.Styles.TWO_HAND,
+                            AnimsNova.NOVA_ATTACK_1,
+                            AnimsNova.NOVA_ATTACK_2,
+                            AnimsNova.NOVA_ATTACK_3,
+                            AnimsNova.NOVA_ATTACK_4,
+                            AnimsNova.NOVA_ATTACK_DASH,
+                            AnimsNova.NOVA_ATTACK_AIRSLASH)
+
+                    .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.IDLE, WOMPAnimations.NOVA_ONEHAND_IDLE)
+                    .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.WALK, AnimsBlackstar.BLACKSTAR_WALK)
+                    .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.RUN, WOMAnimations.STAFF_RUN)
+                    .livingMotionModifier(CapabilityItem.Styles.ONE_HAND, LivingMotions.BLOCK, AnimsRuine.RUINE_GUARD)
+
+                    .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.IDLE, AnimsNova.NOVA_IDLE)
+                    .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.WALK, AnimsNova.NOVA_WALK)
+                    .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.RUN, AnimsNova.NOVA_RUN)
+                    .livingMotionModifier(CapabilityItem.Styles.TWO_HAND, LivingMotions.BLOCK, AnimsNova.NOVA_GUARD_HOLD);
+
     public static final Function<Item, CapabilityItem.Builder> GREATAXE = (item) ->
             WeaponCapability.builder()
                     .category(WOMPWeaponCategories.WOM_GREATAXE)
@@ -122,6 +167,7 @@ public class WOMPCapabilites {
                     .collider(ColliderPreset.GREATSWORD)
                     .styleProvider((pp) ->
                             pp.getHoldingItemCapability(InteractionHand.OFF_HAND).getWeaponCategory() == WOMPWeaponCategories.WOM_GREATAXE ? CapabilityItem.Styles.OCHS : CapabilityItem.Styles.TWO_HAND)
+
                     .swingSound(EpicFightSounds.WHOOSH_BIG.get())
                     .hitParticle(EpicFightParticles.HIT_BLADE.get())
                     .hitSound(EpicFightSounds.BLADE_HIT.get())
@@ -209,6 +255,7 @@ public class WOMPCapabilites {
     public static void WeaponMovesetRegister(WeaponCapabilityPresetRegistryEvent event) {
         event.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(WomPLUS.MODID, "greataxe"), GREATAXE);
         event.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(WomPLUS.MODID, "blackstar"), BLACKSTAR);
+        event.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(WomPLUS.MODID, "nova"), NOVA);
         event.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(WomPLUS.MODID, "evil_tachi_reift"), EVIL_TACHI_REIFT);
         event.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(WomPLUS.MODID, "hollow_longsword"), HOLLOW_LONGSWORD);
             event.getTypeEntry().put(ResourceLocation.fromNamespaceAndPath(WomPLUS.MODID, "evil_tachi"), EVIL_TACHI);

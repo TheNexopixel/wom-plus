@@ -13,6 +13,7 @@ import reascer.wom.gameasset.WOMAnimations;
 import reascer.wom.gameasset.WOMSkills;
 
 import reascer.wom.gameasset.animations.weapons.AnimsHerrscher;
+import reascer.wom.gameasset.animations.weapons.AnimsNova;
 import reascer.wom.world.capabilities.item.GesetzCapability;
 import reascer.wom.world.capabilities.item.WOMWeaponCategories;
 import reascer.wom.world.item.WOMItems;
@@ -85,6 +86,13 @@ public class WoMCompat implements ICompatModule {
                 WOMPAnimations.EVIL_ODACHI_NEUTRALIZED);
         advancedGuardMotions.put(WOMPWeaponCategories.EVIL_TACHI, (itemCap, playerpatch) ->
                 WOMPAnimations.EVIL_ODACHI_COUNTER);
+
+        guardMotions.put(WOMPWeaponCategories.NOVA, (item, player) ->
+                AnimsNova.NOVA_GUARD_HIT_1);
+        guardBreakMotions.put(WOMPWeaponCategories.NOVA, (item, player) ->
+                Animations.BIPED_COMMON_NEUTRALIZED);
+        advancedGuardMotions.put(WOMPWeaponCategories.NOVA, (itemCap, playerpatch) ->
+                AnimsNova.NOVA_COUNTER_ATTACK);
 
         guardMotions.put(WOMPWeaponCategories.BLACKSTAR, (item, player) ->
                 WOMPAnimations.BLACKSTAR_GUARD_HIT);

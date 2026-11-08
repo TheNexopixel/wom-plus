@@ -11,9 +11,13 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.fml.ModList;
 import net.womp.api.animation.AnimUtils;
@@ -61,6 +65,8 @@ public class WOMPAnimations {
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> BLACKSTAR_DFB_RELEASE;
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> BLACKSTAR_COUNTERATTACK;
 
+    // EVIL TACHI
+
     public static AnimationManager.AnimationAccessor<StaticAnimation> EVIL_ODACHI_WALK;
     public static AnimationManager.AnimationAccessor<StaticAnimation> EVIL_ODACHI_IDLE;
     public static AnimationManager.AnimationAccessor<StaticAnimation> EVIL_ODACHI_RUN;
@@ -84,6 +90,7 @@ public class WOMPAnimations {
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> EVIL_ODACHI_BATTOJUTSO;
     public static AnimationManager.AnimationAccessor<ActionAnimation> EVIL_ODACHI_OVERHEADSLASH_CHARGE;
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> EVIL_ODACHI_OVERHEADSLASH_RELEASE;
+    public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> EVIL_ODACHI_BURST;
 
 
     public static AnimationManager.AnimationAccessor<StaticAnimation> EVIL_TACHI_NEW_IDLE;
@@ -107,7 +114,7 @@ public class WOMPAnimations {
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> EVIL_TACHI_NEW_AIRSLASH_SKILL2;
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> EVIL_TACHI_NEW_DASH_SKILL;
 
-
+ // GREATAXE
     public static AnimationManager.AnimationAccessor<StaticAnimation> GREATAXE_ONEHAND_IDLE;
     public static AnimationManager.AnimationAccessor<StaticAnimation> GREATAXE_ONEHAND_WALK;
     public static AnimationManager.AnimationAccessor<StaticAnimation> GREATAXE_ONEHAND_RUN;
@@ -141,7 +148,7 @@ public class WOMPAnimations {
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> GREATAXE_DUAL_REIFT_AUTO4;
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> GREATAXE_DUAL_REIFT_DASH;
 
-
+    // HOLLOW
 
     public static AnimationManager.AnimationAccessor<StaticAnimation> HOLLOW_GUARD_STANCE_IDLE;
     public static AnimationManager.AnimationAccessor<StaticAnimation> HOLLOW_OCHS_WALK;
@@ -162,8 +169,295 @@ public class WOMPAnimations {
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> HOLLOW_ONEHANDED_AUTO3;
     public static AnimationManager.AnimationAccessor<LongHitAnimation> RAAAHHHHH;
 
+
+    // NOVA
+
+    public static AnimationManager.AnimationAccessor<StaticAnimation> NOVA_ONEHAND_IDLE;
+    public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> NOVA_ONEHAND_AUTO1;
+    public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> NOVA_ONEHAND_AUTO2;
+    public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> NOVA_ONEHAND_AUTO3;
+    public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> NOVA_ONEHAND_AUTO4;
+    public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> NOVA_ONEHAND_DASH;
+    public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> NOVA_ONEHAND_AIRSLASH;
+    public static AnimationManager.AnimationAccessor<StaticAnimation> NOVA_ONEHAND_DFB_WINDUP;
+    public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> NOVA_ONEHAND_DFB_RELEASE;
+    public static AnimationManager.AnimationAccessor<ActionAnimation> NOVA_ASTRAL_ACCELERATION;
+
     public static void build(AnimationManager.AnimationBuilder builder) {
         Armatures.ArmatureAccessor<HumanoidArmature> biped = Armatures.BIPED;
+
+        NOVA_ONEHAND_IDLE = builder.nextAccessor("biped/living/nova_onehand_idle", ac ->
+                new StaticAnimation(0.12F, true, ac, biped));
+
+
+        NOVA_ONEHAND_AUTO1 = builder.nextAccessor("biped/combat/nova_onehand_auto1", (accessor) ->
+                new BasicMultipleAttackAnimation(0.12F, 0.0f, 0.3f, 0.46f, 0.7F, null, biped.get().toolR, accessor, biped)
+                        .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(1.2f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, false)
+                        .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true));
+
+        NOVA_ONEHAND_AUTO2 = builder.nextAccessor("biped/combat/nova_onehand_auto2", (accessor) ->
+                new BasicMultipleAttackAnimation(0.12F, 0.0f, 0.3f, 0.46f, 0.7F, null, biped.get().toolR, accessor, biped)
+                        .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(1.4f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.2F)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, false)
+                        .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true));
+
+        NOVA_ONEHAND_AUTO3 = builder.nextAccessor("biped/combat/nova_onehand_auto3", (accessor) ->
+                new BasicMultipleAttackAnimation(0.12F, 0.0f, 0.3f, 0.46f, 0.7F, null, biped.get().toolR, accessor, biped)
+                        .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(1.4f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.2F)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, false)
+                        .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true));
+
+        NOVA_ONEHAND_AUTO4 = builder.nextAccessor("biped/combat/nova_onehand_auto4", (accessor) ->
+                new BasicMultipleAttackAnimation(0.12F, 0.0f, 0.4f, 0.56f, 0.7F, null, biped.get().toolR, accessor, biped)
+                        .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.adder(1.4f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.352f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.2F)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, false)
+                        .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true));
+
+        NOVA_ONEHAND_DASH = builder.nextAccessor("biped/combat/nova_onehand_dash", (accessor) ->
+                new BasicMultipleAttackAnimation(0.12F, 0.0f, 0.3f, 0.4f, 0.9F, null, biped.get().toolR, accessor, biped)
+                        .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.adder(0.9f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.adder(20f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.152f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.2F)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, false)
+                        .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true));
+
+        NOVA_ONEHAND_AIRSLASH = builder.nextAccessor("biped/combat/nova_onehand_airslash", (accessor) ->
+                new BasicMultipleAttackAnimation(0.12F, 0.0f, 0.25f, 0.43f, 0.9F, null, biped.get().toolR, accessor, biped)
+                        .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.adder(0.9f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.452f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, false)
+                        .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true));
+
+        NOVA_ONEHAND_DFB_WINDUP = builder.nextAccessor("biped/skill/nova_onehand_dfb_windup", ac ->
+                new StaticAnimation(1.2F, false, ac, biped)
+                        .newConditionalTimePair((entitypatch) -> entitypatch.getOriginal().isUsingItem() ? 0 : 1, 0.0F, Float.MAX_VALUE)
+                        .addConditionalState(0, EntityState.UPDATE_LIVING_MOTION, false)
+                        .addConditionalState(1, EntityState.UPDATE_LIVING_MOTION, true)
+                        .newTimePair(0.0F, Float.MAX_VALUE).addStateRemoveOld(EntityState.CAN_SWITCH_HAND_ITEM, false)
+                        .addProperty(AnimationProperty.StaticAnimationProperty.FIXED_HEAD_ROTATION, true)
+                        .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, false)
+        );
+
+        NOVA_ONEHAND_DFB_RELEASE = builder.nextAccessor("biped/skill/nova_onehand_dfb_release", (accessor) ->
+                new BasicMultipleAttackAnimation(0.12F, 0.05F, 0.05F, 0.3F, 0.50F, null, biped.get().toolR, accessor, biped)
+                        .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.9F))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.adder(10F))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.SOURCE_TAG, Set.of(EpicFightDamageTypeTags.GUARD_PUNCTURE,WOMDamageType.BLACKOUT))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.0F)
+                        .addState(EntityState.TURNING_LOCKED, true)
+                        .addState(EntityState.LOCKON_ROTATE, true)
+                        .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, false));
+
+        NOVA_ASTRAL_ACCELERATION = builder.nextAccessor("biped/skill/astral_acceleration", ac ->
+                new ActionAnimation(0.12F, ac, biped)
+                        .addEvents(
+                                AnimationEvent.InTimeEvent.create(0.93f, (e, s, p) ->
+                                                e.getOriginal().level().playSound(
+                                                        null,
+                                                        e.getOriginal().blockPosition(),
+                                                        EpicFightSounds.WHOOSH_SHARP.get(),
+                                                        SoundSource.PLAYERS,
+                                                        1.8F,
+                                                        1.8F
+                                                )
+
+                                        , AnimationEvent.Side.SERVER),
+                                AnimationEvent.InTimeEvent.create(0.45f, (e, s, p) ->
+                                                e.getOriginal().level().playSound(
+                                                        null,
+                                                        e.getOriginal().blockPosition(),
+                                                        EpicFightSounds.WHOOSH_BIG.get(),
+                                                        SoundSource.PLAYERS,
+                                                        1.2F,
+                                                        1.1F
+                                                )
+
+                                        , AnimationEvent.Side.SERVER),
+                                AnimationEvent.InTimeEvent.create(
+                                        0.9f,
+
+                                        (e, s, p) -> {
+
+                                            LivingEntity entity = e.getOriginal();
+
+                                            ItemStack weapon = entity.getMainHandItem();
+
+                                            int sweepingLevel = EnchantmentHelper.getTagEnchantmentLevel(
+                                                    Enchantments.SWEEPING_EDGE,
+                                                    weapon
+                                            );
+
+                                            int amplifier = 0 + sweepingLevel;
+
+                                            entity.addEffect(
+                                                    new MobEffectInstance(
+                                                            MobEffects.DIG_SPEED,
+                                                            400,
+                                                            amplifier,
+                                                            false,
+                                                            false,
+                                                            true
+                                                    )
+                                            );
+                                        },
+
+                                        AnimationEvent.Side.SERVER
+                                ),
+                                AnimationEvent.InTimeEvent.create(
+                                        0.9f,
+
+                                        (e, s, p) -> {
+
+                                            LivingEntity entity = e.getOriginal();
+
+                                            ItemStack weapon = entity.getMainHandItem();
+
+                                            int sweepingLevel = EnchantmentHelper.getTagEnchantmentLevel(
+                                                    Enchantments.SWEEPING_EDGE,
+                                                    weapon
+
+                                            );
+                                            if  (sweepingLevel == 0) {
+                                                return;
+                                            }
+
+
+                                            entity.addEffect(
+                                                    new MobEffectInstance(
+                                                            MobEffects.MOVEMENT_SPEED,
+                                                            300,
+                                                            sweepingLevel,
+                                                            false,
+                                                            false,
+                                                            true
+                                                    )
+                                            );
+                                        },
+
+                                        AnimationEvent.Side.SERVER
+                                ),
+                                AnimationEvent.InTimeEvent.create(
+                                        0.9f,
+
+                                        (e, s, p) -> {
+
+                                            LivingEntity entity = e.getOriginal();
+
+                                            entity.addEffect(
+                                                    new MobEffectInstance(
+                                                            MobEffects.REGENERATION,
+                                                            350, 0, false, false, true
+                                                    )
+                                            );
+                                        }, AnimationEvent.Side.SERVER
+                                )
+                        )
+                        .addEvents(
+                                AnimationEvent.InTimeEvent.create(
+                                        0.85f,
+                                        (e, s, p) -> {
+
+                                            LivingEntity entity = e.getOriginal();
+
+                                            double radius = 1.5D;
+
+                                            int particleCount = 80;
+
+                                            DustParticleOptions yellowDust =
+                                                    new DustParticleOptions(
+                                                            new Vector3f(1.0F, 1.0F, 0.0F),
+                                                            1.0F
+                                                    );
+
+                                            for (int i = 0; i < particleCount; i++) {
+
+                                                double angle =
+                                                        (Math.PI * 2.0D / particleCount) * i;
+
+                                                double x =
+                                                        entity.getX() + Math.cos(angle) * radius;
+
+                                                double z =
+                                                        entity.getZ() + Math.sin(angle) * radius;
+
+                                                double y = entity.getY() + 0.05D;
+
+                                                entity.level().addParticle(
+                                                        yellowDust,
+
+                                                        x,
+                                                        y,
+                                                        z,
+
+                                                        0.0D,
+                                                        0.0D,
+                                                        0.0D
+                                                );
+                                            }
+                                        },
+                                        AnimationEvent.Side.CLIENT
+                                ),
+                                AnimationEvent.InTimeEvent.create(
+                                        1.05f,
+                                        (e, s, p) -> {
+
+                                            LivingEntity entity = e.getOriginal();
+
+                                            double radius = 2.5D;
+
+                                            int particleCount = 80;
+
+                                            DustParticleOptions yellowDust =
+                                                    new DustParticleOptions(
+                                                            new Vector3f(1.0F, 1.0F, 0.0F),
+                                                            1.0F
+                                                    );
+
+                                            for (int i = 0; i < particleCount; i++) {
+
+                                                double angle =
+                                                        (Math.PI * 2.0D / particleCount) * i;
+
+                                                double x =
+                                                        entity.getX() + Math.cos(angle) * radius;
+
+                                                double z =
+                                                        entity.getZ() + Math.sin(angle) * radius;
+
+                                                double y = entity.getY() + 0.05D;
+
+                                                entity.level().addParticle(
+                                                        yellowDust,
+
+                                                        x,
+                                                        y,
+                                                        z,
+
+                                                        0.0D,
+                                                        0.0D,
+                                                        0.0D
+                                                );
+                                            }
+                                        },
+                                        AnimationEvent.Side.CLIENT
+                                )
+                        )
+        );
 
         BLACKSTAR_GUARD = builder.nextAccessor("biped/living/blackstar_guard", ac ->
                 new StaticAnimation(0.12F, true, ac, biped));
@@ -1632,7 +1926,8 @@ public class WOMPAnimations {
                                 AnimationEvent.SimpleEvent.create(
                                         (e, s, p) ->
                                                 e.getOriginal().addEffect(new MobEffectInstance(EpicFightMobEffects.STUN_IMMUNITY.get(), 4, 2)), AnimationEvent.Side.SERVER
-                                )));
+                                ))
+        );
 
         EVIL_TACHI_NEW_DFB_WINDUP = builder.nextAccessor("biped/skill/evil_tachi_new_dfb_windup", ac ->
                 new StaticAnimation(0.12F, false, ac, biped)
@@ -1902,6 +2197,157 @@ public class WOMPAnimations {
                                                 e.getOriginal().addEffect(new MobEffectInstance(EpicFightMobEffects.STUN_IMMUNITY.get(), 20, 2)), AnimationEvent.Side.SERVER
                                 )));
 
+        EVIL_ODACHI_BURST = builder.nextAccessor("biped/skill/evil_tachi_burst", ac ->
+                new BasicMultipleAttackAnimation(0.1f, 0.1f, 1.95f, 2.1f, 2.8f, WOMPCollider.EVIL_TACHI_BURST, biped.get().rootJoint, ac, biped)
+
+                        .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND, EpicFightSounds.WHOOSH_BIG.get())
+                        .addProperty(AnimationProperty.AttackPhaseProperty.HIT_SOUND, SoundEvents.WITHER_BREAK_BLOCK)
+                        .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier( 3.40f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.MAX_STRIKES_MODIFIER, ValueModifier.adder( 15f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.adder( 30f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.adder(5.9f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.PARTICLE, WOMParticles.ANTITHEUS_PUNCH_HIT)
+                        .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
+                        .addProperty(AnimationProperty.AttackPhaseProperty.SOURCE_TAG, Set.of(
+                                EpicFightDamageTypeTags.WEAPON_INNATE,
+                                EpicFightDamageTypeTags.BYPASS_DODGE,
+                                EpicFightDamageTypeTags.GUARD_PUNCTURE,
+                                EpicFightDamageTypeTags.UNBLOCKALBE))
+
+                        .addProperty(AnimationProperty.AttackAnimationProperty.MOVE_VERTICAL, true)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.NO_GRAVITY_TIME,TimePairList.create(1.1f,1.7f))
+                        .addProperty(AnimationProperty.StaticAnimationProperty.PLAY_SPEED_MODIFIER, Animations.ReusableSources.CONSTANT_ONE)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.CANCELABLE_MOVE, false)
+                        .addEvents(
+                                //BUZZ
+                                AnimationEvent.InTimeEvent.create(0.4f, (e, s, p) ->
+                                                e.getOriginal().level().playSound(
+                                                        null,
+                                                        e.getOriginal().blockPosition(),
+                                                        SoundEvents.WITHER_SHOOT,
+                                                        SoundSource.PLAYERS,
+                                                        1.0F,
+                                                        0.8F
+                                                )
+
+
+                                        , AnimationEvent.Side.SERVER),
+
+                                AnimationEvent.InTimeEvent.create(1.2f, (e, s, p) ->
+                                                e.getOriginal().level().playSound(
+                                                        null,
+                                                        e.getOriginal().blockPosition(),
+                                                        SoundEvents.WITHER_AMBIENT,
+                                                        SoundSource.PLAYERS,
+                                                        1.0F,
+                                                        0.9F
+                                                )
+
+
+                                        , AnimationEvent.Side.SERVER),
+
+                                AnimationEvent.InTimeEvent.create(1.95f, (e, s, p) ->
+                                                e.getOriginal().level().playSound(
+                                                        null,
+                                                        e.getOriginal().blockPosition(),
+                                                        SoundEvents.FIREWORK_ROCKET_BLAST,
+                                                        SoundSource.PLAYERS,
+                                                        1.0F,
+                                                        0.9F
+                                                )
+
+
+                                        , AnimationEvent.Side.SERVER),
+
+                                AnimationEvent.InTimeEvent.create(1.95f, (e, s, p) ->
+                                                e.getOriginal().level().playSound(
+                                                        null,
+                                                        e.getOriginal().blockPosition(),
+                                                        SoundEvents.WITHER_BREAK_BLOCK,
+                                                        SoundSource.PLAYERS,
+                                                        1.0F,
+                                                        0.9F
+                                                )
+
+
+                                        , AnimationEvent.Side.SERVER),
+
+                                AnimationEvent.InTimeEvent.create(
+                                        1.95f,
+                                        (e, s, p) -> {
+                                            LivingEntity entity = e.getOriginal();
+                                            if (entity == null) return;
+
+                                            Vec3 hand = JointTrack.getJointWithTranslation(
+                                                    entity,
+                                                    new Vec3f(0.0F, 0.0F, 0.0F),
+                                                    Armatures.BIPED.get().toolR,
+                                                    1.0F);
+                                            if (hand == null) {
+                                                hand = new Vec3(entity.getX(), entity.getY() + 1.0D, entity.getZ());
+                                            }
+
+                                            RandomSource random = entity.getRandom();
+
+                                            for (int i = 0; i < 260; i++) {
+                                                double angle = random.nextDouble() * Math.PI * 2.0D;
+                                                double speed = 0.1D + random.nextDouble() * 0.7D;
+
+                                                entity.level().addParticle(ParticleTypes.SMOKE,
+                                                        hand.x + (random.nextDouble() - 0.5D) * 0.2D,
+                                                        hand.y + (random.nextDouble() - 0.5D) * 0.2D,
+                                                        hand.z + (random.nextDouble() - 0.5D) * 0.2D,
+                                                        Math.cos(angle) * speed,
+                                                        (random.nextDouble() - 0.3D) * 0.3D,
+                                                        Math.sin(angle) * speed);
+                                            }
+
+                                            for (int i = 0; i < 260; i++) {
+                                                double angle = random.nextDouble() * Math.PI * 2.0D;
+                                                double speed = 0.6D + random.nextDouble() * 0.9D;
+
+                                                entity.level().addParticle(ParticleTypes.LARGE_SMOKE,
+                                                        hand.x + (random.nextDouble() - 0.5D) * 0.4D,
+                                                        hand.y + (random.nextDouble() - 0.5D) * 0.4D,
+                                                        hand.z + (random.nextDouble() - 0.5D) * 0.4D,
+                                                        Math.cos(angle) * speed,
+                                                        (random.nextDouble() - 0.5D) * 0.15D,
+                                                        Math.sin(angle) * speed);
+                                            }
+                                        },
+                                        AnimationEvent.Side.CLIENT
+                                ),
+
+                                AnimationEvent.InTimeEvent.create(3.1f, (e, s, p) ->
+                                                e.getOriginal().level().playSound(
+                                                        null,
+                                                        e.getOriginal().blockPosition(),
+                                                        SoundEvents.WITHER_SHOOT,
+                                                        SoundSource.PLAYERS,
+                                                        1.0F,
+                                                        0.7F
+                                                )
+
+
+                                        , AnimationEvent.Side.SERVER)
+                                )
+
+                        .addEvents(
+                                AnimationProperty.StaticAnimationProperty.ON_BEGIN_EVENTS,
+                                AnimationEvent.SimpleEvent.create(
+                                        (e, s, p) ->
+                                                e.getOriginal().addEffect(new MobEffectInstance(EpicFightMobEffects.STUN_IMMUNITY.get(),
+                                                        80, 2, true,false,false)), AnimationEvent.Side.SERVER
+                                ))
+                        .addEvents(
+                                AnimationProperty.StaticAnimationProperty.ON_BEGIN_EVENTS,
+                                AnimationEvent.SimpleEvent.create(
+                                        (e, s, p) ->
+                                                e.getOriginal().addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,
+                                                        80, 2, true,false,false)), AnimationEvent.Side.SERVER
+                                ))
+    );
+
         EVIL_TACHI_NEW_BATTOJUTSO = builder.nextAccessor("biped/skill/evil_tachi_new_battojutso", ac ->
                 new BasicMultipleAttackAnimation(0.1f, 0.2f, 0.20f, 0.71f, 0.9f, WOMPCollider.EVIL_TACHI_BATTOJUTSO, biped.get().rootJoint, ac, biped)
 
@@ -1948,60 +2394,71 @@ public class WOMPAnimations {
                         )
                         .addEvents(
                                 AnimationEvent.InPeriodEvent.create(0.12f, 0.8f, (e, s, p) -> {
-                                            var entity = e.getOriginal();
-                                            int numParticles = 3;
-                                            for (int i = 0; i < numParticles; i++) {
-                                                if (entity == null) return;
+                                    LivingEntity entity = e.getOriginal();
+                                    if (entity == null) return;
 
-                                                RandomSource random = RandomSource.create();
-                                                float L = -0.1F;
-                                                float R = 0.1F;
-                                                double xOffset = (random.nextDouble() - 0.3) * 0.3;
-                                                double yOffset = (random.nextDouble() - random.nextDouble()) * 0.3D;
-                                                double zOffset = (random.nextDouble() - 0.3) * 0.3;
-                                                Vec3 basePos = getJointWithTranslation(Minecraft.getInstance().player, entity, new Vec3f(0F, -1F, -0.3F), Armatures.BIPED.get().rootJoint);
-                                                List<Vec3> positions = new ArrayList<>();
-                                                positions.add(getJointWithTranslation(Minecraft.getInstance().player, entity, new Vec3f(L, 0F, 0.6F), Armatures.BIPED.get().head));
-                                                positions.add(getJointWithTranslation(Minecraft.getInstance().player, entity, new Vec3f(R, 0F, 0.6F), Armatures.BIPED.get().head));
-                                                positions.add(getJointWithTranslation(Minecraft.getInstance().player, entity, new Vec3f(L, 0.06F, 0.1F), Armatures.BIPED.get().chest));
-                                                positions.add(getJointWithTranslation(Minecraft.getInstance().player, entity, new Vec3f(R, 0.06F, 0.1F), Armatures.BIPED.get().chest));
-                                                positions.add(getJointWithTranslation(Minecraft.getInstance().player, entity, new Vec3f(0F, 0.6F, 0F), Armatures.BIPED.get().handL));
-                                                positions.add(getJointWithTranslation(Minecraft.getInstance().player, entity, new Vec3f(0F, 0.6F, 0F), Armatures.BIPED.get().handR));
-                                                positions.add(getJointWithTranslation(Minecraft.getInstance().player, entity, new Vec3f(0F, 0.2F, 0.2F), Armatures.BIPED.get().legL));
-                                                positions.add(getJointWithTranslation(Minecraft.getInstance().player, entity, new Vec3f(0F, 0.2F, 0.2F), Armatures.BIPED.get().legR));
-                                                for (Vec3 pos : positions) {
-                                                    if (pos != null) {
-                                                        Vec3 ovalPos = pos.add(xOffset, yOffset, zOffset);
-                                                        Particle particle = Minecraft.getInstance().particleEngine.createParticle(ParticleTypes.SMOKE, ovalPos.x, ovalPos.y, ovalPos.z, entity.getDeltaMovement().x, 0.052F, entity.getDeltaMovement().z);
-                                                        if (particle != null) {
-                                                            particle.setLifetime(7);
-                                                        }
-                                                    }
-                                                    if (basePos != null) {
-                                                        Particle particle1 = Minecraft.getInstance().particleEngine.createParticle(ParticleTypes.SMOKE, basePos.x, basePos.y, basePos.z, entity.getDeltaMovement().x, 0.02F, entity.getDeltaMovement().z);
-                                                        Particle particle2 = Minecraft.getInstance().particleEngine.createParticle(ParticleTypes.SMOKE, basePos.x, basePos.y + 0.26F, basePos.z, entity.getDeltaMovement().x, 0.012F, entity.getDeltaMovement().z);
-                                                        if (particle1 != null) {
-                                                            particle1.scale(0.92F);
-                                                            particle1.setLifetime(13);
-                                                        }
-                                                        if (particle2 != null) {
-                                                            particle2.scale(0.96F);
-                                                            particle2.setLifetime(3);
-                                                        }
-                                                    }
+                                    RandomSource random = entity.getRandom();
+                                    var engine = Minecraft.getInstance().particleEngine;
+                                    var arm = Armatures.BIPED.get();
 
-                                                    e.getOriginal().level().addParticle(
-                                                            ParticleTypes.SMOKE,
-                                                            entity.getX(),
-                                                            entity.getY(),
-                                                            entity.getZ(),
-                                                            0.0, 0.0, -0.1);
-                                                }
+                                    double dx = entity.getX() - entity.xo;
+                                    double dy = entity.getY() - entity.yo;
+                                    double dz = entity.getZ() - entity.zo;
+                                    double speed = Math.sqrt(dx * dx + dz * dz);
 
-                                            }
+                                    double backX, backZ;
+                                    if (speed > 0.02D) {
+                                        backX = -dx / speed;
+                                        backZ = -dz / speed;
+                                    } else {
+                                        double yaw = Math.toRadians(entity.yBodyRot);
+                                        backX = Math.sin(yaw);
+                                        backZ = -Math.cos(yaw);
+                                    }
+
+                                    for (int i = 0; i < 4; i++) {
+                                        double t = random.nextDouble();
+                                        double px = entity.xo + dx * t + random.nextGaussian() * 0.2D;
+                                        double py = entity.yo + dy * t + random.nextDouble() * entity.getBbHeight() * 0.9D;
+                                        double pz = entity.zo + dz * t + random.nextGaussian() * 0.2D;
+
+                                        double drift = 0.02D + random.nextDouble() * 0.05D;
+                                        Particle particle = engine.createParticle(ParticleTypes.SMOKE, px, py, pz,
+                                                backX * drift + random.nextGaussian() * 0.03D,
+                                                (random.nextDouble() - 0.3D) * 0.05D,
+                                                backZ * drift + random.nextGaussian() * 0.03D);
+                                        if (particle != null) {
+                                            particle.setLifetime(10 + random.nextInt(8));
+                                            particle.scale(0.8F + random.nextFloat() * 0.4F);
                                         }
+                                    }
 
-                                        , AnimationEvent.Side.CLIENT))
+                                    Vec3[] joints = {
+                                            JointTrack.getJointWithTranslation(entity, new Vec3f(0F, 0.06F, 0.1F), arm.chest, 1.0F),
+                                            JointTrack.getJointWithTranslation(entity, new Vec3f(0F, 0F, 0.3F), arm.head, 1.0F),
+                                            JointTrack.getJointWithTranslation(entity, new Vec3f(0F, 0.6F, 0F), arm.handL, 1.0F),
+                                            JointTrack.getJointWithTranslation(entity, new Vec3f(0F, 0.6F, 0F), arm.handR, 1.0F),
+                                            JointTrack.getJointWithTranslation(entity, new Vec3f(0F, 0.2F, 0.2F), arm.legL, 1.0F),
+                                            JointTrack.getJointWithTranslation(entity, new Vec3f(0F, 0.2F, 0.2F), arm.legR, 1.0F)
+                                    };
+
+                                    for (Vec3 pos : joints) {
+                                        if (pos == null) continue;
+
+                                        double drift = 0.03D + random.nextDouble() * 0.06D;
+                                        Particle particle = engine.createParticle(ParticleTypes.SMOKE,
+                                                pos.x + random.nextGaussian() * 0.1D,
+                                                pos.y + random.nextGaussian() * 0.1D,
+                                                pos.z + random.nextGaussian() * 0.1D,
+                                                backX * drift + random.nextGaussian() * 0.04D,
+                                                random.nextGaussian() * 0.03D + 0.02D,
+                                                backZ * drift + random.nextGaussian() * 0.04D);
+                                        if (particle != null) {
+                                            particle.setLifetime(7 + random.nextInt(7));
+                                        }
+                                    }
+                                }, AnimationEvent.Side.CLIENT)
+                        )
 
         );
 

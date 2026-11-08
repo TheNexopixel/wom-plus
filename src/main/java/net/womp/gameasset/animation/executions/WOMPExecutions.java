@@ -46,6 +46,9 @@ public class WOMPExecutions {
     public static AnimationManager.AnimationAccessor<ExecutionAttackAnimation> EVIL_TACHI_EXECUTE;
     public static AnimationManager.AnimationAccessor<ExecutionHitAnimation> EVIL_TACHI_EXECUTED;
 
+    public static AnimationManager.AnimationAccessor<ExecutionAttackAnimation> NOVA_EXECUTE;
+    public static AnimationManager.AnimationAccessor<ExecutionHitAnimation> NOVA_EXECUTED;
+
     public static void build(AnimationManager.AnimationBuilder builder) {
 
         MultiCollider<OBBCollider> executionCollider = new MultiOBBCollider(3, 1.25F, 1.5F, 1.5F, 0.0F, 1.5F, -1.5F);
@@ -58,6 +61,26 @@ public class WOMPExecutions {
                 (new ExecutionHitAnimation(0.0f, accessor, Armatures.BIPED))
                         .addProperty(AnimationProperty.StaticAnimationProperty.PLAY_SPEED_MODIFIER, CONSTANT_EXECUTED)
         );
+
+        NOVA_EXECUTED = builder.nextAccessor("biped/execution/nova_dual_executed", (accessor) ->
+                (new ExecutionHitAnimation(0.0f, accessor, Armatures.BIPED))
+                        .addProperty(AnimationProperty.StaticAnimationProperty.PLAY_SPEED_MODIFIER, CONSTANT_EXECUTED)
+        );
+        NOVA_EXECUTE = builder.nextAccessor("biped/execution/nova_dual_execute", (accessor) ->
+                ExecutionNova(accessor, executionCollider, CONSTANT_EXECUTION, 0.58f, 0.62f, 1.550f, 1.6f)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE,true)
+                        .addEvents(
+                                AnimationEvent.InTimeEvent.create(0.35f, (e, s, p) ->
+                                                e.getOriginal().level().playSound(
+                                                        null,
+                                                        e.getOriginal().blockPosition(),
+                                                        EpicFightSounds.CLASH.get(),
+                                                        SoundSource.PLAYERS,
+                                                        0.8F,
+                                                        1.8F
+                                                )
+
+                                        , AnimationEvent.Side.SERVER)));
 
         BLACKSTAR_EXECUTE = builder.nextAccessor("biped/execution/blackstar_execute", (accessor) ->
                 blackstar(accessor, executionColliderBIG, CONSTANT_EXECUTION, 0.24f, 0.3f, 1.30f, 1.4f,3.9f,3.95f)
@@ -301,6 +324,29 @@ public class WOMPExecutions {
                         .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.setter(0.1F))
                         .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND, SoundEvents.EMPTY)
                         .addProperty(AnimationProperty.AttackPhaseProperty.HIT_SOUND, SoundEvents.EMPTY)
+        }))
+                .addProperty(AnimationProperty.StaticAnimationProperty.PLAY_SPEED_MODIFIER, CONSTANT_EXECUTION);
+
+    }
+    @SuppressWarnings("RedundantArrayCreation")
+    private static ExecutionAttackAnimation ExecutionNova(AnimationManager.AnimationAccessor<ExecutionAttackAnimation> accessor, MultiCollider<OBBCollider> executionCollider,
+                                                      AnimationProperty.PlaybackSpeedModifier CONSTANT_EXECUTION,
+                                                      float preDelay1,
+                                                      float contact1 ,
+                                                      float preDelay2,
+                                                      float contact2
+
+    )
+    {
+        return (new ExecutionAttackAnimation(0.01F, accessor,
+
+                Armatures.BIPED, new ExecutionAttackAnimation.ExecutionPhase[]{(new ExecutionAttackAnimation.ExecutionPhase(false, 0.0F, 0.0F, preDelay1, contact1, 12.73F, 0.83F, Armatures.BIPED.get().rootJoint, executionCollider))
+                .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.9F))
+                .addProperty(AnimationProperty.AttackPhaseProperty.PARTICLE, EpicFightParticles.BLADE_RUSH_SKILL),
+
+                (new ExecutionAttackAnimation.ExecutionPhase(true, 0.8F, 0.0F, preDelay2, contact2, 18.0F, 52.0F, Armatures.BIPED.get().rootJoint, executionCollider))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(2.5F))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLADE_RUSH_FINISHER.get())
         }))
                 .addProperty(AnimationProperty.StaticAnimationProperty.PLAY_SPEED_MODIFIER, CONSTANT_EXECUTION);
 

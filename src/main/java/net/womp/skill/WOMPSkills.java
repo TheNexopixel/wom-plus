@@ -4,6 +4,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.womp.WomPLUS;
 import net.womp.gameasset.animation.WOMPAnimations;
+import net.womp.skill.weapon_innate.AstralAccelerationSkill;
 import net.womp.skill.weapon_innate.EvilBeam;
 import net.womp.skill.weapon_innate.EvilPunishment;
 import net.womp.skill.weapon_innate.RAHHHHH;
@@ -24,6 +25,7 @@ public class WOMPSkills {
     public static Skill EVIL_BEAAAAMMMM;
     public static Skill EVIL_PUNISHMENT;
     public static Skill COMET;
+    public static Skill ASTRAL_ACCELERATION;
     public static Skill ANNIHILATE;
     public static Skill RAAAHHH;
 
@@ -71,6 +73,10 @@ public class WOMPSkills {
         );
         EVIL_PUNISHMENT = modRegistry.build("evil_punishment", EvilPunishment::new,
                 EvilPunishment.createWeaponInnateBuilder()
+                        .setCategory(SkillCategories.WEAPON_INNATE)
+        );
+        ASTRAL_ACCELERATION = modRegistry.build("astral_acceleration", AstralAccelerationSkill::new,
+                AstralAccelerationSkill.createWeaponInnateBuilder()
                         .setCategory(SkillCategories.WEAPON_INNATE)
         );
     }
