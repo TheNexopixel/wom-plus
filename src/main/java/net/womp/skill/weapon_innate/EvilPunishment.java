@@ -1,31 +1,27 @@
 package net.womp.skill.weapon_innate;
 
-import java.util.*;
-
 import com.google.common.collect.Maps;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.world.InteractionHand;
 import net.womp.gameasset.animation.WOMPAnimations;
-import net.womp.skill.WOMPSkills;
 import yesman.epicfight.api.animation.AnimationManager;
+import yesman.epicfight.api.animation.AnimationPlayer;
 import yesman.epicfight.api.animation.types.AttackAnimation;
-import yesman.epicfight.api.animation.types.DynamicAnimation;
 import yesman.epicfight.api.animation.types.StaticAnimation;
-import yesman.epicfight.api.asset.AssetAccessor;
 import yesman.epicfight.skill.Skill;
 import yesman.epicfight.skill.SkillBuilder;
 import yesman.epicfight.skill.SkillContainer;
 import yesman.epicfight.skill.weaponinnate.WeaponInnateSkill;
 import yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch;
-import yesman.epicfight.world.entity.eventlistener.PlayerEventListener;
+import yesman.epicfight.world.entity.eventlistener.SkillCastEvent;
+
+import java.util.Map;
 
 public class EvilPunishment extends WeaponInnateSkill {
-    private static final float STAMINA_COST = 6.0F;
-    private final Map<SkillContainer, Mode> pendingMode = Collections.synchronizedMap(new WeakHashMap<>());
-    private static final int ULTIMATE_STACK_COST = 4;
+    private static final float BATTOJUTSO_STAMINA_COST = 6.0F;
+    private static final int BURST_STACK_COST = 4;
 
-    private enum Mode { ULTIMATE, SPRINT, COMBO, DEFAULT }
-    private static final UUID CONSUME_EVENT_UUID = UUID.fromString("e2b7c6a4-1f3d-4a58-9c70-6d4b8a2e5f13");
+    private enum Mode { NONE, BURST, BATTOJUTSO, COMBO }
+
     private final Map<AnimationManager.AnimationAccessor<? extends StaticAnimation>,
             AnimationManager.AnimationAccessor<? extends AttackAnimation>> comboAnimation = Maps.newHashMap();
 
@@ -33,105 +29,76 @@ public class EvilPunishment extends WeaponInnateSkill {
         super(builder);
     }
 
-    private static AssetAccessor<? extends DynamicAnimation> currentAnimation(PlayerPatch<?> patch) {
-        return Objects.requireNonNull(patch.getAnimator().getPlayerFor(null)).getAnimation();
-    }
-
-    private boolean holdsThisInnate(PlayerPatch<?> patch) {
-        return Objects.equals(
-                patch.getAdvancedHoldingItemCapability(InteractionHand.MAIN_HAND)
-                        .getInnateSkill(patch, patch.getValidItemInHand(InteractionHand.MAIN_HAND)),
-                WOMPSkills.EVIL_PUNISHMENT);
+    private AnimationManager.AnimationAccessor<? extends AttackAnimation> nextComboAnimation(PlayerPatch<?> patch) {
+        AnimationPlayer player = patch.getAnimator().getPlayerFor(null);
+        return player == null ? null : this.comboAnimation.get(player.getAnimation());
     }
 
     private Mode resolveMode(SkillContainer container) {
         PlayerPatch<?> patch = container.getExecutor();
         boolean creative = patch.getOriginal().isCreative();
 
-        if (patch.getOriginal().isShiftKeyDown()
-                && (creative || container.getStack() >= ULTIMATE_STACK_COST)) {
-            return Mode.ULTIMATE;
+        if (!patch.getEntityState().canUseSkill()) {
+            return Mode.NONE;
         }
-        if (patch.getOriginal().isSprinting() && holdsThisInnate(patch)) {
-            return Mode.SPRINT;
+        if (patch.getOriginal().isShiftKeyDown() && (creative || container.getStack() >= BURST_STACK_COST)) {
+            return Mode.BURST;
         }
-        if (this.comboAnimation.containsKey(currentAnimation(patch))) {
+        if (patch.getOriginal().isSprinting()) {
+            return creative || patch.hasStamina(BATTOJUTSO_STAMINA_COST) ? Mode.BATTOJUTSO : Mode.NONE;
+        }
+        if (patch.getEntityState().inaction()
+                && (creative || container.getStack() > 0)
+                && this.nextComboAnimation(patch) != null) {
             return Mode.COMBO;
         }
-        return Mode.DEFAULT;
-    }
-    @Override
-    public void onInitiate(SkillContainer container) {
-        super.onInitiate(container);
-
-        container.getExecutor().getEventListener().addEventListener(
-                PlayerEventListener.EventType.SKILL_CONSUME_EVENT,
-                CONSUME_EVENT_UUID,
-                event -> {
-                    if (event.getSkill() != this) return;
-                    Mode mode = currentMode(container);
-                    if (mode == Mode.SPRINT || mode == Mode.ULTIMATE) {
-                        event.setAmount(0.0F);
-                    }
-                });
+        return Mode.NONE;
     }
 
-    @Override
-    public void onRemoved(SkillContainer container) {
-        container.getExecutor().getEventListener().removeListener(
-                PlayerEventListener.EventType.SKILL_CONSUME_EVENT, CONSUME_EVENT_UUID);
-        super.onRemoved(container);
-    }
+    private boolean consume(SkillContainer container, Mode mode) {
+        PlayerPatch<?> patch = container.getExecutor();
 
-    @Override
-    public boolean canExecute(SkillContainer container) {
-        Mode mode = resolveMode(container);
-        this.pendingMode.put(container, mode);
-
-        if (mode == Mode.SPRINT) {
-            return container.getExecutor().getStamina() >= STAMINA_COST;
+        if (patch.getOriginal().isCreative()) {
+            return true;
         }
-        return super.canExecute(container);
+        return switch (mode) {
+            case BURST -> {
+                Skill.setSkillStackSynchronize(container, container.getStack() - BURST_STACK_COST);
+                yield true;
+            }
+            case BATTOJUTSO -> patch.consumeForSkill(this, Resource.STAMINA, BATTOJUTSO_STAMINA_COST);
+            case COMBO -> patch.consumeForSkill(this, Resource.WEAPON_CHARGE);
+            case NONE -> false;
+        };
     }
 
     @Override
     public boolean checkExecuteCondition(SkillContainer container) {
-        PlayerPatch<?> patch = container.getExecutor();
+        return this.resolveMode(container) != Mode.NONE;
+    }
 
-        if (resolveMode(container) == Mode.ULTIMATE) {
-            return patch.getEntityState().canUseSkill();
-        }
-        return this.comboAnimation.containsKey(currentAnimation(patch))
-                && patch.getEntityState().canUseSkill()
-                && patch.getEntityState().inaction();
+    @Override
+    public boolean resourcePredicate(PlayerPatch<?> patch, SkillCastEvent event) {
+        return true;
     }
 
     @Override
     public void executeOnServer(SkillContainer container, FriendlyByteBuf args) {
-        PlayerPatch<?> patch = container.getServerExecutor();
-        boolean creative = patch.getOriginal().isCreative();
+        PlayerPatch<?> patch = container.getExecutor();
+        Mode mode = this.resolveMode(container);
 
-        switch (this.pendingMode.getOrDefault(container, resolveMode(container))) {
-            case ULTIMATE -> {
-                patch.playAnimationSynchronized(WOMPAnimations.EVIL_ODACHI_BURST, 0.0F);
-                if (!creative) {
-                    Skill.setSkillStackSynchronize(container,
-                            Math.max(0, container.getStack() - ULTIMATE_STACK_COST));
-                }
-            }
-            case SPRINT -> {
-                if (!creative) {
-                    patch.setStamina(patch.getStamina() - STAMINA_COST);
-                }
-                patch.playAnimationSynchronized(WOMPAnimations.EVIL_TACHI_NEW_BATTOJUTSO, 0.0F);
-            }
-            case COMBO -> {
-                patch.playAnimationSynchronized(this.comboAnimation.get(currentAnimation(patch)), 0.0F);
-                super.executeOnServer(container, args);
-            }
-            case DEFAULT -> super.executeOnServer(container, args);
+        AnimationManager.AnimationAccessor<? extends AttackAnimation> animation = switch (mode) {
+            case BURST -> WOMPAnimations.EVIL_ODACHI_BURST;
+            case BATTOJUTSO -> WOMPAnimations.EVIL_TACHI_NEW_BATTOJUTSO;
+            case COMBO -> this.nextComboAnimation(patch);
+            case NONE -> null;
+        };
+
+        if (animation == null || !this.consume(container, mode)) {
+            return;
         }
-        this.pendingMode.remove(container);
+        patch.playAnimationSynchronized(animation, 0.0F);
+        super.executeOnServer(container, args);
     }
 
     @Override
@@ -139,6 +106,7 @@ public class EvilPunishment extends WeaponInnateSkill {
         this.comboAnimation.clear();
 
         this.comboAnimation.put(WOMPAnimations.EVIL_TACHI_NEW_AUTO1, WOMPAnimations.EVIL_TACHI_NEW_AUTO1_SKILL);
+        this.comboAnimation.put(WOMPAnimations.EVIL_TACHI_NEW_AUTO1_SKILL, WOMPAnimations.EVIL_TACHI_NEW_AUTO1_SKILL_B);
         this.comboAnimation.put(WOMPAnimations.EVIL_TACHI_NEW_AUTO2, WOMPAnimations.EVIL_TACHI_NEW_AUTO2_SKILL);
         this.comboAnimation.put(WOMPAnimations.EVIL_TACHI_NEW_AUTO3, WOMPAnimations.EVIL_TACHI_NEW_AUTO3_SKILL);
         this.comboAnimation.put(WOMPAnimations.EVIL_TACHI_NEW_AUTO4, WOMPAnimations.EVIL_TACHI_NEW_AUTO4_SKILL);
@@ -148,9 +116,5 @@ public class EvilPunishment extends WeaponInnateSkill {
         this.comboAnimation.put(WOMPAnimations.EVIL_TACHI_NEW_BATTOJUTSO, WOMPAnimations.EVIL_TACHI_NEW_BATTOJUTSO_SKILL);
 
         return this;
-    }
-    private Mode currentMode(SkillContainer container) {
-        Mode mode = this.pendingMode.get(container);
-        return mode != null ? mode : resolveMode(container);
     }
 }

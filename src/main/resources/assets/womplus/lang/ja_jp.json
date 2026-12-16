@@ -1,0 +1,26 @@
+{
+  "skill.womplus.evil_beam":"イーヴィル・ビーム",
+  "epicfight.weapon_category.evil_tachi": "蝕まれた大太刀",
+  "epicfight.weapon_category.hollow_longsword": "ホロウ・ロングソード",
+  "item.wom.hollow_longsword" : "§oホロウ・ロングソード",
+  "epicfight.weapon_category.wom_greataxe": "グレートアックス",
+  "epicfight.weapon_category.nova": "ノヴァ",
+　"item.wom.nova.tooltip":"空虚を彷徨い、永遠に燃え続け…闇を望み、待ちわび、自らの力を貪る捕食者。永遠の常闇の災い、永遠なる領域を貫き、その光輪を砕き散らす。\n§oWoMPlusの影響で一本での動きが変わった。",
+
+  "epicfight.weapon_category.blackstar": "ブラックスター",
+  "skill.womplus.evil_beam.tooltip":"\"目には目を歯には歯を...\n悪魔には悪魔の力を！\"\nイーヴィルスケルトンの技術を模倣したビームを浴びせる。",
+  "skill.womplus.annihilate":"微塵切り",
+  "skill.womplus.annihilate.tooltip":"ここはツールチップって呼ばれてるみたいだな、なんて書くべきだろう…\n思いついた、これを使って敵をぶちのめせ！",
+  "creativetab.womplus": "ウェポンズオブミラクルズ 拡張武器",
+  "effect.womplus.impregnability":"うおおおおおおおおおおおおおおおお",
+  "skill.womplus.rahhh":"うおおおおおおおおおおおおおおおお",
+  "skill.womplus.comet":"\"流星\"",
+  "skill.womplus.astral_acceleration":"アストラル・アクセラレーション",
+  "skill.womplus.astral_acceleration.tooltip":"あなたは謎に包まれた星気の祝福により強化された\n再生能力、採掘(攻撃)速度上昇を得られる。また、このバフは「範囲ダメージ増加」のエンチャントの\nレベル分、移動速度上昇と採掘速度上昇のレベルが増加する。",
+  "skill.womplus.evil_punishment":"邪悪な制裁",
+  "skill.womplus.evil_punishment.tooltip":"\"悪の正義を下してやろう。\"\n攻撃後、モーション終了までにスキルを発動すると追加攻撃が行われる。\n最終段では、あの邪悪なビームをも発射する事が出来る。",
+  "skill.womplus.comet.tooltip":"流星の如く高く舞い、隕石の如く敵を潰してやろう！",
+  "skill.womplus.rahhh.tooltip":"\n\nとんでもない発狂により、使用者は衝撃吸収V、攻撃速度10%上昇、スタミナ回復量、衝撃バフを得る。\nストレス解消のための発狂は大事だね？",
+  "pack.wom_override.title": "WoMの機能を拡張し上書きします。e",
+  "pack.womplus_trailpack.title": "WoMPlus ウェポントレイルパック"
+}

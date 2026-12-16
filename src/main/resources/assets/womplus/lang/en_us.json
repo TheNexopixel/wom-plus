@@ -15,7 +15,7 @@
   "skill.womplus.astral_acceleration":"Astral Acceleration",
   "skill.womplus.astral_acceleration.tooltip":"You are given a magical acceleration. You also gain Regeneration. The Haste and Speed levels are increased by Sweeping Edge",
   "skill.womplus.evil_punishment":"Evil Punishment",
-  "skill.womplus.evil_punishment.tooltip":"After every strike, perform a special attack to demonstrate your power of your evilness",
+  "skill.womplus.evil_punishment.tooltip":"After every strike, perform a special attack to demonstrate your power of your evilness. Have atleast 4 Stacks of Innate, sneak and use innate Skill to unleash a Burst of Corrupted Energy.",
   "skill.womplus.comet.tooltip":"Soar into the air and strike down upon your opponents with a devastating hit.",
   "skill.womplus.rahhh.tooltip":"\n\nGives effect that increases: \n  - Defence \n  - Attack Speed by 10% \n  - Stamina Regen \n  - Impact",
   "pack.wom_override.title": "WOM Capability Override",
