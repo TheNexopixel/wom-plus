@@ -160,7 +160,7 @@ public final class WOMPMovesets
                     WOMPAnimations.HOLLOW_GUARD_STANCE_AUTO3,
                     WOMPAnimations.HOLLOW_GUARD_STANCE_AUTO4,
                     WOMPAnimations.HOLLOW_GUARD_STANCE_AUTO5,
-                    WOMPAnimations.HOLLOW_GUARD_STANCE_DASH,
+                    WOMPAnimations.HOLLOW_GUARD_STANCE_PHALANX,
                     WOMPAnimations.HOLLOW_GUARD_STANCE_AIRSLASH
             )
             .addLivingMotionModifier(LivingMotions.IDLE, WOMPAnimations.HOLLOW_GUARD_STANCE_IDLE)

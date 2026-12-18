@@ -3,12 +3,14 @@ package net.womp.gameassets.animation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -19,6 +21,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
 import net.womp.api.animation.AnimUtils;
 import net.womp.api.animation.JointTrack;
+import net.womp.api.animation.WingParticles;
 import net.womp.effect.WOMPEffects;
 import net.womp.gameassets.WOMPSounds;
 import org.joml.Vector3f;
@@ -73,6 +76,8 @@ public class WOMPAnimations {
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> BLACKSTAR_DFB_RELEASE;
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> BLACKSTAR_COUNTERATTACK;
 
+    // EVIL TACHI
+
     public static AnimationManager.AnimationAccessor<StaticAnimation> EVIL_ODACHI_WALK;
     public static AnimationManager.AnimationAccessor<StaticAnimation> EVIL_ODACHI_IDLE;
     public static AnimationManager.AnimationAccessor<StaticAnimation> EVIL_ODACHI_RUN;
@@ -96,6 +101,7 @@ public class WOMPAnimations {
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> EVIL_ODACHI_BATTOJUTSU;
     public static AnimationManager.AnimationAccessor<ActionAnimation> EVIL_ODACHI_OVERHEADSLASH_CHARGE;
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> EVIL_ODACHI_OVERHEADSLASH_RELEASE;
+    public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> EVIL_ODACHI_BURST;
 
 
     public static AnimationManager.AnimationAccessor<StaticAnimation> EVIL_TACHI_NEW_IDLE;
@@ -107,6 +113,7 @@ public class WOMPAnimations {
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> EVIL_TACHI_NEW_DASH;
 
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> EVIL_TACHI_NEW_AUTO1_SKILL;
+    public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> EVIL_TACHI_NEW_AUTO1_SKILL_B;
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> EVIL_TACHI_NEW_AUTO2_SKILL;
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> EVIL_TACHI_NEW_AUTO3_SKILL;
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> EVIL_TACHI_NEW_AUTO4_SKILL;
@@ -119,7 +126,7 @@ public class WOMPAnimations {
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> EVIL_TACHI_NEW_AIRSLASH_SKILL2;
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> EVIL_TACHI_NEW_DASH_SKILL;
 
-
+ // GREATAXE
     public static AnimationManager.AnimationAccessor<StaticAnimation> GREATAXE_ONEHAND_IDLE;
     public static AnimationManager.AnimationAccessor<StaticAnimation> GREATAXE_ONEHAND_WALK;
     public static AnimationManager.AnimationAccessor<StaticAnimation> GREATAXE_ONEHAND_RUN;
@@ -152,7 +159,9 @@ public class WOMPAnimations {
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> GREATAXE_DUAL_REIFT_AUTO3;
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> GREATAXE_DUAL_REIFT_AUTO4;
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> GREATAXE_DUAL_REIFT_DASH;
-    
+
+    // HOLLOW
+
     public static AnimationManager.AnimationAccessor<StaticAnimation> HOLLOW_GUARD_STANCE_IDLE;
     public static AnimationManager.AnimationAccessor<StaticAnimation> HOLLOW_OCHS_WALK;
     public static AnimationManager.AnimationAccessor<StaticAnimation> HOLLOW_OCHS_RUN;
@@ -162,7 +171,7 @@ public class WOMPAnimations {
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> HOLLOW_GUARD_STANCE_AUTO4;
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> HOLLOW_GUARD_STANCE_AUTO5;
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> HOLLOW_GUARD_STANCE_AIRSLASH;
-    public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> HOLLOW_GUARD_STANCE_DASH;
+    public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> HOLLOW_GUARD_STANCE_PHALANX;
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> HOLLOW_GUARD_STANCE_COUNTER;
 
     public static AnimationManager.AnimationAccessor<StaticAnimation> HOLLOW_ONEHANDED_IDLE;
@@ -172,9 +181,10 @@ public class WOMPAnimations {
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> HOLLOW_ONEHANDED_AUTO3;
     public static AnimationManager.AnimationAccessor<LongHitAnimation> RAAAHHHHH;
 
+
+
     public static void build(AnimationManager.AnimationBuilder builder) {
         Armatures.ArmatureAccessor<HumanoidArmature> biped = Armatures.BIPED;
-
 
         NOVA_ONEHAND_IDLE = builder.nextAccessor("biped/living/nova_onehand_idle", ac ->
                 new StaticAnimation(0.12F, true, ac, biped));
@@ -182,7 +192,7 @@ public class WOMPAnimations {
 
         NOVA_ONEHAND_AUTO1 = builder.nextAccessor("biped/combat/nova_onehand_auto1", (accessor) ->
                 new BasicMultipleAttackAnimation(0.12F, 0.0f, 0.3f, 0.46f, 0.7F, null, biped.get().toolR, accessor, biped)
-                        .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(1.4f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(1.2f))
                         .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
                         .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
                         .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, false)
@@ -192,7 +202,7 @@ public class WOMPAnimations {
                 new BasicMultipleAttackAnimation(0.12F, 0.0f, 0.3f, 0.46f, 0.7F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(1.4f))
                         .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
-                        .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.2F)
                         .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, false)
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true));
 
@@ -200,7 +210,7 @@ public class WOMPAnimations {
                 new BasicMultipleAttackAnimation(0.12F, 0.0f, 0.3f, 0.46f, 0.7F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(1.4f))
                         .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
-                        .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.2F)
                         .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, false)
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true));
 
@@ -209,7 +219,7 @@ public class WOMPAnimations {
                         .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.adder(1.4f))
                         .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.352f))
                         .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
-                        .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.2F)
                         .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, false)
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true));
 
@@ -219,7 +229,7 @@ public class WOMPAnimations {
                         .addProperty(AnimationProperty.AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.adder(20f))
                         .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.152f))
                         .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
-                        .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.4F)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.2F)
                         .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, false)
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true));
 
@@ -248,8 +258,9 @@ public class WOMPAnimations {
                         .addProperty(AnimationProperty.AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.adder(10F))
                         .addProperty(AnimationProperty.AttackPhaseProperty.SOURCE_TAG, Set.of(EpicFightDamageTypeTags.GUARD_PUNCTURE,WOMDamageType.BLACKOUT))
                         .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
-                        .addProperty(AnimationProperty.StaticAnimationProperty.PLAY_SPEED_MODIFIER, Animations.ReusableSources.CONSTANT_ONE)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.0F)
                         .addState(EntityState.TURNING_LOCKED, true)
+                        .addState(EntityState.LOOK_TARGET, true)
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, false));
 
         NOVA_ASTRAL_ACCELERATION = builder.nextAccessor("biped/skill/astral_acceleration", ac ->
@@ -283,21 +294,21 @@ public class WOMPAnimations {
                                         (e, s, p) -> {
 
                                             LivingEntity entity = e.getOriginal();
-/*
+
                                             ItemStack weapon = entity.getMainHandItem();
 
-                                            int sweepingLevel = EnchantmentHelper.getTagEnchantmentLevel(
-                                                    Enchantments.SWEEPING_EDGE,
+                                            int sweepingLevel = EnchantmentHelper.getItemEnchantmentLevel(
+                                                    entity.level().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.SWEEPING_EDGE),
                                                     weapon
                                             );
 
                                             int amplifier = 0 + sweepingLevel;
-*/
+
                                             entity.addEffect(
                                                     new MobEffectInstance(
                                                             MobEffects.DIG_SPEED,
                                                             400,
-                                                            2,
+                                                            amplifier,
                                                             false,
                                                             false,
                                                             true
@@ -313,11 +324,11 @@ public class WOMPAnimations {
                                         (e, s, p) -> {
 
                                             LivingEntity entity = e.getOriginal();
-/*
+
                                             ItemStack weapon = entity.getMainHandItem();
 
-                                            int sweepingLevel = EnchantmentHelper.getTagEnchantmentLevel(
-                                                    Enchantments.SWEEPING_EDGE,
+                                            int sweepingLevel = EnchantmentHelper.getItemEnchantmentLevel(
+                                                    entity.level().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.SWEEPING_EDGE),
                                                     weapon
 
                                             );
@@ -325,16 +336,12 @@ public class WOMPAnimations {
                                                 return;
                                             }
 
- */
-
-
-
 
                                             entity.addEffect(
                                                     new MobEffectInstance(
                                                             MobEffects.MOVEMENT_SPEED,
                                                             300,
-                                                            2,
+                                                            sweepingLevel,
                                                             false,
                                                             false,
                                                             true
@@ -578,11 +585,9 @@ public class WOMPAnimations {
                 new BasicMultipleAttackAnimation(0.12F, 0.0f, 0.42f, 0.54f, 0.8F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.adder(0.5f))
                         .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.HOLD)
+                        .addProperty(AnimUtils.LAUNCH, new AnimUtils.Launch(0.8D, 30, 2.0F))
                         .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND,SoundEvents.EMPTY)
                         .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.0F)
-                        .addEvents(
-                                AnimUtils.LaunchEnemyAirSlash(2.0F, 7,12,0.48f)
-                        )
                         .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, false)
                         .addEvents(
 
@@ -1572,12 +1577,11 @@ public class WOMPAnimations {
                 new AirSlashAnimation(0.12F, 0.05f, 0.4f, 0.9F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND, EpicFightSounds.WHOOSH_BIG.get())
                         .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.LONG)
+                        .addProperty(AnimUtils.LAUNCH, new AnimUtils.Launch(1.0D, 30, 2.0F))
                         .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.3F)
                         .addProperty(AnimationProperty.AttackAnimationProperty.NO_GRAVITY_TIME, TimePairList.create(0f, 0.60f))
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, false)
-                        .addEvents(
-                                AnimUtils.LaunchEnemyAirSlash(2.0F, 2,15,0.34f)
-                        )
+
 
         );
 
@@ -1980,6 +1984,7 @@ public class WOMPAnimations {
                         .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(1.50f))
                         .addProperty(AnimationProperty.AttackPhaseProperty.PARTICLE, EpicFightParticles.BLADE_RUSH_SKILL)
                         .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(1.6f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.setter(100))
                         .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
                         .addProperty(AnimationProperty.AttackPhaseProperty.SOURCE_TAG, Set.of(EpicFightDamageTypeTags.GUARD_PUNCTURE))
                         .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.1F)
@@ -2009,11 +2014,12 @@ public class WOMPAnimations {
         EVIL_TACHI_NEW_AUTO3_SKILL = builder.nextAccessor("biped/skill/evil_tachi_new_auto3_skill", (accessor) ->
                 new BasicMultipleAttackAnimation(0.12F, 0.0f, 0.59f, 0.78f, 0.95F,
                         WOMPCollider.EVIL_TACHI_BACK, biped.get().toolR, accessor, biped)
-                        .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.70f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.90f))
                         .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND, EpicFightSounds.WHOOSH_ROD.get())
                         .addProperty(AnimationProperty.AttackPhaseProperty.PARTICLE, EpicFightParticles.HIT_BLUNT)
-                        .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.adder(1.8f))
-                        .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.LONG)
+                        .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.adder(5.8f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.HOLD)
+                        .addProperty(AnimationProperty.AttackPhaseProperty.SOURCE_TAG, Set.of(EpicFightDamageTypeTags.GUARD_PUNCTURE))
                         .addProperty(AnimationProperty.AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLUNT_HIT_HARD.get())
                         .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.0F)
                         .addProperty(AnimationProperty.AttackAnimationProperty.RESET_PLAYER_COMBO_COUNTER,false)
@@ -2043,6 +2049,9 @@ public class WOMPAnimations {
                         .addProperty(AnimationProperty.AttackPhaseProperty.SOURCE_TAG, Set.of(EpicFightDamageTypeTags.WEAPON_INNATE, EpicFightDamageTypeTags.BYPASS_DODGE, EpicFightDamageTypeTags.UNBLOCKALBE))
                         .addState(EntityState.TURNING_LOCKED, true)
                         .addState(EntityState.LOOK_TARGET, true)
+                        .addEvents(
+                                WingParticles.burst(0.8F)
+                        )
                         .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_HEAD_ROTATION, true)
                         .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, true) // remove if fault
                         .addProperty(AnimationProperty.AttackAnimationProperty.MOVE_VERTICAL, false)
@@ -2094,7 +2103,6 @@ public class WOMPAnimations {
                                 AnimationEvent.InTimeEvent.create(0.85F, (entitypatch, self, params) -> {
                                     LivingEntity entity = entitypatch.getOriginal();
 
-                                    // Bone matrix only for world spawn position of particle
                                     OpenMatrix4f originMatrix = entitypatch.getArmature().getBoundTransformFor(
                                             entitypatch.getAnimator().getPose(0.0F),
                                             Armatures.BIPED.get().toolL
@@ -2169,6 +2177,284 @@ public class WOMPAnimations {
                                                 e.getOriginal().addEffect(new MobEffectInstance(EpicFightMobEffects.STUN_IMMUNITY.getDelegate(), 20, 2)), AnimationEvent.Side.SERVER
                                 )));
 
+        EVIL_TACHI_NEW_AUTO1_SKILL_B = builder.nextAccessor("biped/skill/evil_tachi_new_auto1_skill_b", ac ->
+                new BasicMultipleAttackAnimation(0.1f, 0.1f, 0.6f, 0.7f, 0.9f, WOMPCollider.EVIL_TACHI_RAY, biped.get().rootJoint, ac, biped)
+
+                        .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND, EpicFightSounds.WHOOSH_BIG.get())
+                        .addProperty(AnimationProperty.AttackPhaseProperty.HIT_SOUND, SoundEvents.WITHER_BREAK_BLOCK)
+                        .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier( 1.80f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.adder(3.9f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.PARTICLE, WOMParticles.ANTITHEUS_PUNCH_HIT)
+                        .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
+                        .addProperty(AnimationProperty.AttackPhaseProperty.SOURCE_TAG, Set.of(EpicFightDamageTypeTags.WEAPON_INNATE, EpicFightDamageTypeTags.BYPASS_DODGE, EpicFightDamageTypeTags.UNBLOCKALBE))
+                        .addState(EntityState.TURNING_LOCKED, true)
+                        .addState(EntityState.LOOK_TARGET, true)
+                        .addEvents(
+                                WingParticles.burst(0.6F)
+                        )
+                        .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_HEAD_ROTATION, true)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, true) // remove if fault
+                        .addProperty(AnimationProperty.AttackAnimationProperty.MOVE_VERTICAL, false)
+                        .addProperty(AnimationProperty.StaticAnimationProperty.PLAY_SPEED_MODIFIER, Animations.ReusableSources.CONSTANT_ONE)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.CANCELABLE_MOVE, false)
+                        .addEvents(
+                                //BUZZ
+                                AnimationEvent.InTimeEvent.create(0.05f, (e, s, p) ->
+                                                e.getOriginal().level().playSound(
+                                                        null,
+                                                        e.getOriginal().blockPosition(),
+                                                        EpicFightSounds.BUZZ.get(),
+                                                        SoundSource.PLAYERS,
+                                                        1.0F,
+                                                        0.8F
+                                                )
+
+
+                                        , AnimationEvent.Side.SERVER),
+
+                                AnimationEvent.InTimeEvent.create(0.6f, (e, s, p) ->
+                                                e.getOriginal().level().playSound(
+                                                        null,
+                                                        e.getOriginal().blockPosition(),
+                                                        EpicFightSounds.LASER_BLAST.get(),
+                                                        SoundSource.PLAYERS,
+                                                        1.0F,
+                                                        0.9F
+                                                )
+
+
+                                        , AnimationEvent.Side.SERVER),
+
+                                AnimationEvent.InTimeEvent.create(0.6F, (entitypatch, self, params) -> {
+                                    LivingEntity entity = entitypatch.getOriginal();
+
+                                    OpenMatrix4f originMatrix = entitypatch.getArmature().getBoundTransformFor(
+                                            entitypatch.getAnimator().getPose(0.0F),
+                                            Armatures.BIPED.get().toolL
+                                    );
+
+                                    originMatrix.translate(new Vec3f(0.0F, 0.0F, 0.3F));
+
+                                    OpenMatrix4f yawCorrection = new OpenMatrix4f().rotate(
+                                            (float) -Math.toRadians(entitypatch.getYRot() + 180.0F),
+                                            new Vec3f(0.0F, 1.0F, 0.0F)
+                                    );
+                                    OpenMatrix4f.mul(yawCorrection, originMatrix, originMatrix);
+
+                                    double worldX = originMatrix.m30 + entity.getX();
+                                    double worldY = originMatrix.m31 + entity.getY();
+                                    double worldZ = originMatrix.m32 + entity.getZ();
+
+                                    //get direction from yBodyRot
+                                    float yawRad = (float) Math.toRadians(entity.yBodyRot);
+                                    float boneForwardX = (float) -Math.sin(yawRad);
+                                    float boneForwardY = 0.0F;
+                                    float boneForwardZ = (float) Math.cos(yawRad);
+
+
+                                    float rightX = (float) Math.cos(yawRad);
+                                    float rightY = 0.0F;
+                                    float rightZ = (float) Math.sin(yawRad);
+
+                                    float upX = 0.0F;
+                                    float upY = 1.0F;
+                                    float upZ = 0.0F;
+
+                                    float beamRange = 20.0F;
+                                    int particleCount = 80;
+                                    Random rand = new Random();
+
+                                    for (int i = 0; i < particleCount; i++) {
+                                        double theta = Math.PI * 2 * rand.nextDouble();
+
+                                        float radialX = (float) (rightX * Math.cos(theta) + upX * Math.sin(theta));
+                                        float radialY = (float) (rightY * Math.cos(theta) + upY * Math.sin(theta));
+                                        float radialZ = (float) (rightZ * Math.cos(theta) + upZ * Math.sin(theta));
+
+                                        float speed = 0.80F;
+                                        float forwardDrift = 0.09F;
+
+                                        entity.level().addParticle(
+                                                new DustParticleOptions(new Vector3f(0.0F, 0.0F, 0.0F), 1.5F),
+                                                worldX, worldY, worldZ,
+                                                radialX * speed + boneForwardX * forwardDrift,
+                                                radialY * speed + boneForwardY * forwardDrift,
+                                                radialZ * speed + boneForwardZ * forwardDrift
+                                        );
+
+                                    }
+
+                                    if (ModList.get().isLoaded("wom")) {
+                                        Particle particle = Minecraft.getInstance().particleEngine.createParticle(
+                                                WOMParticles.BLACK_LASER.get(), worldX, worldY, worldZ,
+                                                worldX + boneForwardX * beamRange,
+                                                worldY + boneForwardY * beamRange,
+                                                worldZ + boneForwardZ * beamRange
+                                        );
+                                    }
+
+                                }, AnimationEvent.Side.CLIENT))
+
+                        .addEvents(
+                                AnimationProperty.StaticAnimationProperty.ON_BEGIN_EVENTS,
+                                AnimationEvent.SimpleEvent.create(
+                                        (e, s, p) ->
+                                                e.getOriginal().addEffect(new MobEffectInstance(EpicFightMobEffects.STUN_IMMUNITY, 20, 2)), AnimationEvent.Side.SERVER
+                                )));
+
+        EVIL_ODACHI_BURST = builder.nextAccessor("biped/skill/evil_tachi_burst", ac ->
+                new BasicMultipleAttackAnimation(0.1f, 0.1f, 1.95f, 2.1f, 2.8f, WOMPCollider.EVIL_TACHI_BURST, biped.get().rootJoint, ac, biped)
+
+                        .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND, EpicFightSounds.WHOOSH_BIG.get())
+                        .addProperty(AnimationProperty.AttackPhaseProperty.HIT_SOUND, SoundEvents.WITHER_BREAK_BLOCK)
+                        .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier( 3.40f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.MAX_STRIKES_MODIFIER, ValueModifier.adder( 15f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.adder( 30f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.adder(5.9f))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.PARTICLE, WOMParticles.ANTITHEUS_PUNCH_HIT)
+                        .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
+                        .addProperty(AnimationProperty.AttackPhaseProperty.SOURCE_TAG, Set.of(
+                                EpicFightDamageTypeTags.WEAPON_INNATE,
+                                EpicFightDamageTypeTags.BYPASS_DODGE,
+                                EpicFightDamageTypeTags.GUARD_PUNCTURE,
+                                EpicFightDamageTypeTags.UNBLOCKALBE))
+
+                        .addProperty(AnimationProperty.AttackAnimationProperty.MOVE_VERTICAL, true)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.NO_GRAVITY_TIME,TimePairList.create(1.1f,1.7f))
+                        .addProperty(AnimationProperty.StaticAnimationProperty.PLAY_SPEED_MODIFIER, Animations.ReusableSources.CONSTANT_ONE)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.CANCELABLE_MOVE, false)
+                        .addEvents(
+                                WingParticles.create(0.2F, 1.9F, 2.5F),
+                                WingParticles.burst(1.95F),
+                                //BUZZ
+                                AnimationEvent.InTimeEvent.create(0.4f, (e, s, p) ->
+                                                e.getOriginal().level().playSound(
+                                                        null,
+                                                        e.getOriginal().blockPosition(),
+                                                        SoundEvents.WITHER_SHOOT,
+                                                        SoundSource.PLAYERS,
+                                                        1.0F,
+                                                        0.8F
+                                                )
+
+
+                                        , AnimationEvent.Side.SERVER),
+
+                                AnimationEvent.InTimeEvent.create(1.2f, (e, s, p) ->
+                                                e.getOriginal().level().playSound(
+                                                        null,
+                                                        e.getOriginal().blockPosition(),
+                                                        SoundEvents.WITHER_AMBIENT,
+                                                        SoundSource.PLAYERS,
+                                                        1.0F,
+                                                        0.9F
+                                                )
+
+
+                                        , AnimationEvent.Side.SERVER),
+
+                                AnimationEvent.InTimeEvent.create(1.95f, (e, s, p) ->
+                                                e.getOriginal().level().playSound(
+                                                        null,
+                                                        e.getOriginal().blockPosition(),
+                                                        SoundEvents.FIREWORK_ROCKET_BLAST,
+                                                        SoundSource.PLAYERS,
+                                                        1.0F,
+                                                        0.9F
+                                                )
+
+
+                                        , AnimationEvent.Side.SERVER),
+
+                                AnimationEvent.InTimeEvent.create(1.95f, (e, s, p) ->
+                                                e.getOriginal().level().playSound(
+                                                        null,
+                                                        e.getOriginal().blockPosition(),
+                                                        SoundEvents.WITHER_BREAK_BLOCK,
+                                                        SoundSource.PLAYERS,
+                                                        1.0F,
+                                                        0.9F
+                                                )
+
+
+                                        , AnimationEvent.Side.SERVER),
+
+                                AnimationEvent.InTimeEvent.create(
+                                        1.95f,
+                                        (e, s, p) -> {
+                                            LivingEntity entity = e.getOriginal();
+                                            if (entity == null) return;
+
+                                            Vec3 hand = JointTrack.getJointWithTranslation(
+                                                    entity,
+                                                    new Vec3f(0.0F, 0.0F, 0.0F),
+                                                    Armatures.BIPED.get().handR,
+                                                    1.0F);
+                                            if (hand == null) {
+                                                hand = new Vec3(entity.getX(), entity.getY() + 1.0D, entity.getZ());
+                                            }
+
+                                            RandomSource random = entity.getRandom();
+
+                                            for (int i = 0; i < 260; i++) {
+                                                double angle = random.nextDouble() * Math.PI * 2.0D;
+                                                double speed = 0.1D + random.nextDouble() * 0.7D;
+
+                                                entity.level().addParticle(ParticleTypes.SMOKE,
+                                                        hand.x + (random.nextDouble() - 0.5D) * 0.2D,
+                                                        hand.y + (random.nextDouble() - 0.5D) * 0.2D,
+                                                        hand.z + (random.nextDouble() - 0.5D) * 0.2D,
+                                                        Math.cos(angle) * speed,
+                                                        (random.nextDouble() - 0.3D) * 0.3D,
+                                                        Math.sin(angle) * speed);
+                                            }
+
+                                            for (int i = 0; i < 260; i++) {
+                                                double angle = random.nextDouble() * Math.PI * 2.0D;
+                                                double speed = 0.6D + random.nextDouble() * 0.9D;
+
+                                                entity.level().addParticle(ParticleTypes.LARGE_SMOKE,
+                                                        hand.x + (random.nextDouble() - 0.5D) * 0.4D,
+                                                        hand.y + (random.nextDouble() - 0.5D) * 0.4D,
+                                                        hand.z + (random.nextDouble() - 0.5D) * 0.4D,
+                                                        Math.cos(angle) * speed,
+                                                        (random.nextDouble() - 0.5D) * 0.15D,
+                                                        Math.sin(angle) * speed);
+                                            }
+                                        },
+                                        AnimationEvent.Side.CLIENT
+                                ),
+
+                                AnimationEvent.InTimeEvent.create(3.1f, (e, s, p) ->
+                                                e.getOriginal().level().playSound(
+                                                        null,
+                                                        e.getOriginal().blockPosition(),
+                                                        SoundEvents.WITHER_SHOOT,
+                                                        SoundSource.PLAYERS,
+                                                        1.0F,
+                                                        0.7F
+                                                )
+
+
+                                        , AnimationEvent.Side.SERVER)
+                                )
+
+                        .addEvents(
+                                AnimationProperty.StaticAnimationProperty.ON_BEGIN_EVENTS,
+                                AnimationEvent.SimpleEvent.create(
+                                        (e, s, p) ->
+                                                e.getOriginal().addEffect(new MobEffectInstance(EpicFightMobEffects.STUN_IMMUNITY,
+                                                        80, 2, true,false,false)), AnimationEvent.Side.SERVER
+                                ))
+                        .addEvents(
+                                AnimationProperty.StaticAnimationProperty.ON_BEGIN_EVENTS,
+                                AnimationEvent.SimpleEvent.create(
+                                        (e, s, p) ->
+                                                e.getOriginal().addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,
+                                                        80, 2, true,false,false)), AnimationEvent.Side.SERVER
+                                ))
+    );
+
         EVIL_TACHI_NEW_BATTOJUTSO = builder.nextAccessor("biped/skill/evil_tachi_new_battojutso", ac ->
                 new BasicMultipleAttackAnimation(0.1f, 0.2f, 0.20f, 0.71f, 0.9f, WOMPCollider.EVIL_TACHI_BATTOJUTSU, biped.get().rootJoint, ac, biped)
 
@@ -2215,58 +2501,71 @@ public class WOMPAnimations {
                         )
                         .addEvents(
                                 AnimationEvent.InPeriodEvent.create(0.12f, 0.8f, (e, s, p) -> {
-                                            var entity = e.getOriginal();
-                                            int numParticles = 3;
-                                            for (int i = 0; i < numParticles; i++) {
-                                                RandomSource random = RandomSource.create();
-                                                float L = -0.1F;
-                                                float R = 0.1F;
-                                                double xOffset = (random.nextDouble() - 0.3) * 0.3;
-                                                double yOffset = (random.nextDouble() - random.nextDouble()) * 0.3D;
-                                                double zOffset = (random.nextDouble() - 0.3) * 0.3;
-                                                Vec3 basePos = getJointWithTranslation(Minecraft.getInstance().player, entity, new Vec3f(0F, -1F, -0.3F), Armatures.BIPED.get().rootJoint);
-                                                List<Vec3> positions = new ArrayList<>();
-                                                positions.add(getJointWithTranslation(Minecraft.getInstance().player, entity, new Vec3f(L, 0F, 0.6F), Armatures.BIPED.get().head));
-                                                positions.add(getJointWithTranslation(Minecraft.getInstance().player, entity, new Vec3f(R, 0F, 0.6F), Armatures.BIPED.get().head));
-                                                positions.add(getJointWithTranslation(Minecraft.getInstance().player, entity, new Vec3f(L, 0.06F, 0.1F), Armatures.BIPED.get().chest));
-                                                positions.add(getJointWithTranslation(Minecraft.getInstance().player, entity, new Vec3f(R, 0.06F, 0.1F), Armatures.BIPED.get().chest));
-                                                positions.add(getJointWithTranslation(Minecraft.getInstance().player, entity, new Vec3f(0F, 0.6F, 0F), Armatures.BIPED.get().handL));
-                                                positions.add(getJointWithTranslation(Minecraft.getInstance().player, entity, new Vec3f(0F, 0.6F, 0F), Armatures.BIPED.get().handR));
-                                                positions.add(getJointWithTranslation(Minecraft.getInstance().player, entity, new Vec3f(0F, 0.2F, 0.2F), Armatures.BIPED.get().legL));
-                                                positions.add(getJointWithTranslation(Minecraft.getInstance().player, entity, new Vec3f(0F, 0.2F, 0.2F), Armatures.BIPED.get().legR));
-                                                for (Vec3 pos : positions) {
-                                                    if (pos != null) {
-                                                        Vec3 ovalPos = pos.add(xOffset, yOffset, zOffset);
-                                                        Particle particle = Minecraft.getInstance().particleEngine.createParticle(ParticleTypes.SMOKE, ovalPos.x, ovalPos.y, ovalPos.z, entity.getDeltaMovement().x, 0.052F, entity.getDeltaMovement().z);
-                                                        if (particle != null) {
-                                                            particle.setLifetime(7);
-                                                        }
-                                                    }
-                                                    if (basePos != null) {
-                                                        Particle particle1 = Minecraft.getInstance().particleEngine.createParticle(ParticleTypes.SMOKE, basePos.x, basePos.y, basePos.z, entity.getDeltaMovement().x, 0.02F, entity.getDeltaMovement().z);
-                                                        Particle particle2 = Minecraft.getInstance().particleEngine.createParticle(ParticleTypes.SMOKE, basePos.x, basePos.y + 0.26F, basePos.z, entity.getDeltaMovement().x, 0.012F, entity.getDeltaMovement().z);
-                                                        if (particle1 != null) {
-                                                            particle1.scale(0.92F);
-                                                            particle1.setLifetime(13);
-                                                        }
-                                                        if (particle2 != null) {
-                                                            particle2.scale(0.96F);
-                                                            particle2.setLifetime(3);
-                                                        }
-                                                    }
+                                    LivingEntity entity = e.getOriginal();
+                                    if (entity == null) return;
 
-                                                    e.getOriginal().level().addParticle(
-                                                            ParticleTypes.SMOKE,
-                                                            entity.getX(),
-                                                            entity.getY(),
-                                                            entity.getZ(),
-                                                            0.0, 0.0, -0.1);
-                                                }
+                                    RandomSource random = entity.getRandom();
+                                    var engine = Minecraft.getInstance().particleEngine;
+                                    var arm = Armatures.BIPED.get();
 
-                                            }
+                                    double dx = entity.getX() - entity.xo;
+                                    double dy = entity.getY() - entity.yo;
+                                    double dz = entity.getZ() - entity.zo;
+                                    double speed = Math.sqrt(dx * dx + dz * dz);
+
+                                    double backX, backZ;
+                                    if (speed > 0.02D) {
+                                        backX = -dx / speed;
+                                        backZ = -dz / speed;
+                                    } else {
+                                        double yaw = Math.toRadians(entity.yBodyRot);
+                                        backX = Math.sin(yaw);
+                                        backZ = -Math.cos(yaw);
+                                    }
+
+                                    for (int i = 0; i < 4; i++) {
+                                        double t = random.nextDouble();
+                                        double px = entity.xo + dx * t + random.nextGaussian() * 0.2D;
+                                        double py = entity.yo + dy * t + random.nextDouble() * entity.getBbHeight() * 0.9D;
+                                        double pz = entity.zo + dz * t + random.nextGaussian() * 0.2D;
+
+                                        double drift = 0.02D + random.nextDouble() * 0.05D;
+                                        Particle particle = engine.createParticle(ParticleTypes.SMOKE, px, py, pz,
+                                                backX * drift + random.nextGaussian() * 0.03D,
+                                                (random.nextDouble() - 0.3D) * 0.05D,
+                                                backZ * drift + random.nextGaussian() * 0.03D);
+                                        if (particle != null) {
+                                            particle.setLifetime(10 + random.nextInt(8));
+                                            particle.scale(0.8F + random.nextFloat() * 0.4F);
                                         }
+                                    }
 
-                                        , AnimationEvent.Side.CLIENT))
+                                    Vec3[] joints = {
+                                            JointTrack.getJointWithTranslation(entity, new Vec3f(0F, 0.06F, 0.1F), arm.chest, 1.0F),
+                                            JointTrack.getJointWithTranslation(entity, new Vec3f(0F, 0F, 0.3F), arm.head, 1.0F),
+                                            JointTrack.getJointWithTranslation(entity, new Vec3f(0F, 0.6F, 0F), arm.handL, 1.0F),
+                                            JointTrack.getJointWithTranslation(entity, new Vec3f(0F, 0.6F, 0F), arm.handR, 1.0F),
+                                            JointTrack.getJointWithTranslation(entity, new Vec3f(0F, 0.2F, 0.2F), arm.legL, 1.0F),
+                                            JointTrack.getJointWithTranslation(entity, new Vec3f(0F, 0.2F, 0.2F), arm.legR, 1.0F)
+                                    };
+
+                                    for (Vec3 pos : joints) {
+                                        if (pos == null) continue;
+
+                                        double drift = 0.03D + random.nextDouble() * 0.06D;
+                                        Particle particle = engine.createParticle(ParticleTypes.SMOKE,
+                                                pos.x + random.nextGaussian() * 0.1D,
+                                                pos.y + random.nextGaussian() * 0.1D,
+                                                pos.z + random.nextGaussian() * 0.1D,
+                                                backX * drift + random.nextGaussian() * 0.04D,
+                                                random.nextGaussian() * 0.03D + 0.02D,
+                                                backZ * drift + random.nextGaussian() * 0.04D);
+                                        if (particle != null) {
+                                            particle.setLifetime(7 + random.nextInt(7));
+                                        }
+                                    }
+                                }, AnimationEvent.Side.CLIENT)
+                        )
 
         );
 
@@ -2303,12 +2602,11 @@ public class WOMPAnimations {
                 new AirSlashAnimation(0.12F, 0.05f, 0.4f, 0.9F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND, EpicFightSounds.WHOOSH_BIG.get())
                         .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.HOLD)
+                        .addProperty(AnimUtils.LAUNCH, new AnimUtils.Launch(1.0D, 30, 2.0F))
                         .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.3F)
                         .addProperty(AnimationProperty.ActionAnimationProperty.MOVE_VERTICAL, true)
                         .addProperty(AnimationProperty.AttackAnimationProperty.NO_GRAVITY_TIME, TimePairList.create(0f, 0.65f))
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, false)
-                        .addEvents(
-                                AnimUtils.LaunchEnemyAirSlash(2.0F, 2,15,0.38f))
 
         );
 
@@ -2545,7 +2843,7 @@ public class WOMPAnimations {
                 new StaticAnimation(0.12F, true, ac, biped));
 
         HOLLOW_GUARD_STANCE_AUTO1 = builder.nextAccessor("biped/combat/hollow_guard_stance_att1", (accessor) ->
-                new BasicMultipleAttackAnimation(0.12F, 0.21F, 0.35F, 0.5F, 0.83F, null, biped.get().toolR, accessor, biped)
+                new BasicMultipleAttackAnimation(0.12F, 0.21F, 0.45F, 0.6F, 0.7F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
                         .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(1.0F))
                         .addProperty(AnimationProperty.AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.adder(10F))
@@ -2553,7 +2851,7 @@ public class WOMPAnimations {
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true));
 
         HOLLOW_GUARD_STANCE_AUTO2 = builder.nextAccessor("biped/combat/hollow_guard_stance_att2", (accessor) ->
-                new BasicMultipleAttackAnimation(0.12F, 0.18F, 0.18F, 0.3F, 0.53F, WOMPCollider.SHIELD, biped.get().toolL, accessor, biped)
+                new BasicMultipleAttackAnimation(0.12F, 0.18F, 0.25F, 0.35F, 0.5F, WOMPCollider.SHIELD, biped.get().toolL, accessor, biped)
                         .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.HOLD)
                         .addProperty(AnimationProperty.AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLUNT_HIT_HARD.get())
                         .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND, EpicFightSounds.WHOOSH_BIG.get())
@@ -2564,7 +2862,7 @@ public class WOMPAnimations {
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true));
 
         HOLLOW_GUARD_STANCE_AUTO3 = builder.nextAccessor("biped/combat/hollow_guard_stance_att3", (accessor) ->
-                new BasicMultipleAttackAnimation(0.12F, 0.61F, 0.58F, 0.7F, 0.93F, null, biped.get().toolR, accessor, biped)
+                new BasicMultipleAttackAnimation(0.12F, 0.61F, 0.43F, 0.53F, 0.68F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AnimationProperty.AttackPhaseProperty.PARTICLE, EpicFightParticles.BLADE_RUSH_SKILL)
                         .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
                         .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(1.4F))
@@ -2573,10 +2871,10 @@ public class WOMPAnimations {
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true));
 
         HOLLOW_GUARD_STANCE_AUTO4 = builder.nextAccessor("biped/combat/hollow_guard_stance_att4", (accessor) ->
-                new BasicMultipleAttackAnimation(0.12F, 0.21F, 0.15F, 0.3F, 0.53F, WOMPCollider.SHIELD, biped.get().toolL, accessor, biped)
+                new BasicMultipleAttackAnimation(0.12F, 0.1F, 0.22F, 0.36F, 0.53F, WOMPCollider.SHIELD, biped.get().toolL, accessor, biped)
                         .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.HOLD)
                         .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.4F))
-                        .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.adder(5F))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.adder(7F))
                         .addProperty(AnimationProperty.AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLUNT_HIT_HARD.get())
                         .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND, EpicFightSounds.WHOOSH_BIG.get())
                         .addProperty(AnimationProperty.AttackPhaseProperty.PARTICLE, EpicFightParticles.HIT_BLUNT)
@@ -2600,7 +2898,7 @@ public class WOMPAnimations {
                         .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.1F)
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true));
 
-        HOLLOW_GUARD_STANCE_DASH = builder.nextAccessor("biped/combat/hollow_guard_stance_phalanx", (accessor) ->
+        HOLLOW_GUARD_STANCE_PHALANX = builder.nextAccessor("biped/combat/hollow_guard_stance_phalanx", (accessor) ->
                 new BasicMultipleAttackAnimation(0.12F, accessor, biped,
                         new AttackAnimation.Phase(0.0f, 0.2f, 0.2f, 0.3f, 1f, 0.3f,
                                 InteractionHand.MAIN_HAND, biped.get().toolL, WOMPCollider.SHIELD)
@@ -2638,16 +2936,7 @@ public class WOMPAnimations {
                                 .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(0.9f))
                                 .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.SHORT),
 
-                        new AttackAnimation.Phase(0.7f, 0.7f, 0.7f, 0.78f, 1f, 0.78f,
-                                InteractionHand.MAIN_HAND, biped.get().toolL, WOMPCollider.SHIELD)
-                                .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.2f))
-                                .addProperty(AnimationProperty.AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLUNT_HIT.get())
-                                .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND, EpicFightSounds.WHOOSH_BIG.get())
-                                .addProperty(AnimationProperty.AttackPhaseProperty.PARTICLE, EpicFightParticles.HIT_BLUNT)
-                                .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(0.9f))
-                                .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.SHORT),
-
-                        new AttackAnimation.Phase(0.78f, 1.9f, 0.78f, 0.9f, 1f, 5.48f,
+                        new AttackAnimation.Phase(0.78f, 1.9f, 0.75f, 0.83f, 1f, 5.48f,
                                 InteractionHand.MAIN_HAND, biped.get().toolL, WOMPCollider.SHIELD)
                                 .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.50f))
                                 .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
@@ -2656,7 +2945,7 @@ public class WOMPAnimations {
                                 .addProperty(AnimationProperty.AttackPhaseProperty.PARTICLE, EpicFightParticles.HIT_BLUNT)
                                 .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(1))
                 )
-                        .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.1F)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.3F)
                         .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, true)
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true)
         );

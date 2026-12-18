@@ -13,8 +13,11 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.shelmarow.combat_evolution.CombatEvolution;
+import net.womp.api.animation.AnimUtils;
 import net.womp.events.ImpregResistance;
 import net.womp.gameassets.WOMPRegistry;
+import net.womp.gameassets.animation.executions.CombatEvolutionCompat;
 import net.womp.skill.compat.EpicFightSkillCompat;
 import net.womp.skill.compat.NightfallSkillCompat;
 import net.womp.skill.compat.WOMSkillCompat;
@@ -41,11 +44,16 @@ public class WOMPlus {
         ICompatModule.loadCompatModule(modEventBus, EpicFightSkillCompat.class);
         ICompatModule.loadCompatModule(modEventBus, WOMSkillCompat.class);
 
+        if (ModList.get().isLoaded(CombatEvolution.MOD_ID)) {
+            ICompatModule.loadCompatModule(modEventBus, CombatEvolutionCompat.class);
+        }
+
         if(ModList.get().isLoaded(EFN.MODID)){
             ICompatModule.loadCompatModule(modEventBus, NightfallSkillCompat.class);
         }
 
         ImpregResistance.applyEpicFightHooks();
+        AnimUtils.applyEpicFightHooks();
     }
 
     public void addPackFindersEvent(AddPackFindersEvent event) {

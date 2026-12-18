@@ -1,0 +1,8 @@
+{
+  "wither_conversion": 0.2,
+  "weapon_wither_conversion": 0.4,
+  "wither_on_hit_ticks": 60,
+  "evil_punishment_charge_bonus": 0.4,
+  "demonic_ascension_charge_bonus": 0.15,
+  "death_harvest_multiplier": 0.4
+}

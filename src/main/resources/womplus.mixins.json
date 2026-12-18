@@ -3,7 +3,8 @@
   "package": "net.womp.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "BusterMixin"
+    "BusterMixin",
+    "LivingEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

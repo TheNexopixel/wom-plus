@@ -60,19 +60,19 @@ public class ImpregResistance {
 
     @SubscribeEvent
     public static void onEquipmentChange(LivingEquipmentChangeEvent event) {
-        if (event.getSlot().equals(EquipmentSlot.MAINHAND) && event.getEntity().hasEffect(WOMPEffects.IMPREGNABILITY.getDelegate())) {
-            LivingEntity target = event.getEntity();
-            if (target instanceof ServerPlayer player) {
-                ServerPlayerPatch playerPatch = EpicFightCapabilities.getServerPlayerPatch(player);
-                if (playerPatch != null) {
-                    if (!playerPatch.getAdvancedHoldingItemCapability(InteractionHand.MAIN_HAND).isEmpty()
-                            && !(playerPatch.getAdvancedHoldingItemCapability(InteractionHand.MAIN_HAND).getInnateSkill(playerPatch, playerPatch.getValidItemInHand(InteractionHand.MAIN_HAND)) == WOMPSkills.RAAAHHH.get())
-
-                    ) {
-                        target.removeEffect(WOMPEffects.IMPREGNABILITY.getDelegate());
-                    }
-                }
-            }
+        if (event.getSlot() != EquipmentSlot.MAINHAND && event.getSlot() != EquipmentSlot.OFFHAND) {
+            return;
+        }
+        if (!(event.getEntity() instanceof ServerPlayer player) || !player.hasEffect(WOMPEffects.IMPREGNABILITY.getDelegate())) {
+            return;
+        }
+        ServerPlayerPatch playerPatch = EpicFightCapabilities.getServerPlayerPatch(player);
+        if (playerPatch == null) {
+            return;
+        }
+        if (playerPatch.getAdvancedHoldingItemCapability(InteractionHand.MAIN_HAND)
+                .getInnateSkill(playerPatch, playerPatch.getValidItemInHand(InteractionHand.MAIN_HAND)) != WOMPSkills.RAAAHHH.get()) {
+            player.removeEffect(WOMPEffects.IMPREGNABILITY.getDelegate());
         }
     }
 }

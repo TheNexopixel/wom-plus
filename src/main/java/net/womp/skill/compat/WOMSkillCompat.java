@@ -7,6 +7,7 @@ import net.womp.gameassets.animation.WOMPAnimations;
 import net.womp.skill.WOMPSkills;
 import net.womp.world.capabilities.item.WOMPWeaponCategories;
 import reascer.wom.gameasset.WOMSkills;
+import reascer.wom.gameasset.animations.weapons.AnimsNova;
 import yesman.epicfight.api.event.EpicFightEventHooks;
 import yesman.epicfight.api.event.types.registry.SkillBuilderModificationEvent;
 import yesman.epicfight.compat.ICompatModule;
@@ -21,6 +22,14 @@ public class WOMSkillCompat implements ICompatModule {
     public static void onCounterAttackSkillCreate(SkillBuilderModificationEvent event) {
         if (event.getRegistryName().equals(WOMSkills.COUNTER_ATTACK.getId())) {
             if (event.getSkillBuilder() instanceof GuardSkill.Builder builder) {
+                builder.addGuardMotion(
+                        WOMPWeaponCategories.NOVA,
+                        (i, p) -> AnimsNova.NOVA_GUARD_HIT_1
+                ).addGuardBreakMotion(WOMPWeaponCategories.NOVA,
+                        (i, p) -> Animations.BIPED_COMMON_NEUTRALIZED
+                ).addAdvancedGuardMotion(WOMPWeaponCategories.NOVA,
+                        (i, p) -> AnimsNova.NOVA_COUNTER_ATTACK);
+
                 builder.addGuardMotion(
                         WOMPWeaponCategories.WOM_GREATAXE,
                         (i, p) -> WOMPAnimations.GREATAXE_ONEHAND_GUARD_HIT
@@ -76,6 +85,12 @@ public class WOMSkillCompat implements ICompatModule {
         if (event.getRegistryName().equals(WOMSkills.VENGEFUL_PARRY.getId())) {
             if (event.getSkillBuilder() instanceof GuardSkill.Builder builder) {
                 builder.addGuardMotion(
+                        WOMPWeaponCategories.NOVA,
+                        (i, p) -> AnimsNova.NOVA_GUARD_HIT_1
+                ).addGuardBreakMotion(WOMPWeaponCategories.NOVA,
+                        (i, p) -> Animations.BIPED_COMMON_NEUTRALIZED);
+
+                builder.addGuardMotion(
                         WOMPWeaponCategories.WOM_GREATAXE,
                         (i, p) -> WOMPAnimations.GREATAXE_ONEHAND_GUARD_HIT
                 ).addGuardBreakMotion(WOMPWeaponCategories.WOM_GREATAXE,
@@ -115,6 +130,14 @@ public class WOMSkillCompat implements ICompatModule {
     public static void onPerfectBulwarkSkillCreate(SkillBuilderModificationEvent event) {
         if (event.getRegistryName().equals(WOMSkills.PERFECT_BULWARK.getId())) {
             if (event.getSkillBuilder() instanceof GuardSkill.Builder builder) {
+                builder.addGuardMotion(
+                        WOMPWeaponCategories.NOVA,
+                        (i, p) -> AnimsNova.NOVA_GUARD_HIT_1
+                ).addGuardBreakMotion(WOMPWeaponCategories.NOVA,
+                        (i, p) -> Animations.BIPED_COMMON_NEUTRALIZED
+                ).addAdvancedGuardMotion(WOMPWeaponCategories.NOVA,
+                        (i, p) -> AnimsNova.NOVA_COUNTER_ATTACK);
+
 
                 builder.addGuardMotion(
                         WOMPWeaponCategories.WOM_GREATAXE,

@@ -4,6 +4,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.womp.WOMPlus;
 import net.womp.gameassets.animation.WOMPAnimations;
+import net.womp.skill.identity.devils_contract.DevilsContractSkill;
 import net.womp.skill.weapon_innate.AstralAccelerationSkill;
 import net.womp.skill.weapon_innate.EvilBeam;
 import net.womp.skill.weapon_innate.EvilPunishment;
@@ -13,6 +14,7 @@ import yesman.epicfight.api.utils.math.ValueModifier;
 import yesman.epicfight.registry.EpicFightRegistries;
 import yesman.epicfight.skill.Skill;
 import yesman.epicfight.skill.SkillCategories;
+import yesman.epicfight.skill.passive.PassiveSkill;
 import yesman.epicfight.skill.weaponinnate.SimpleWeaponInnateSkill;
 import yesman.epicfight.skill.weaponinnate.WeaponInnateSkill;
 import yesman.epicfight.world.damagesource.EpicFightDamageTypeTags;
@@ -65,5 +67,9 @@ public class WOMPSkills {
 
     public static final DeferredHolder<Skill, AstralAccelerationSkill> ASTRAL_ACCELERATION = REGISTRY.register("astral_acceleration", key -> AstralAccelerationSkill.createWeaponInnateBuilder(AstralAccelerationSkill::new)
             .setCategory(SkillCategories.WEAPON_INNATE)
+            .build(key));
+
+    public static final DeferredHolder<Skill, DevilsContractSkill> DEVILS_CONTRACT = REGISTRY.register("devils_contract", key -> PassiveSkill.createPassiveBuilder(DevilsContractSkill::new)
+            .setCategory(SkillCategories.IDENTITY)
             .build(key));
 }

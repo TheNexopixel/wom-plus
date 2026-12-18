@@ -6,7 +6,7 @@
         <autoDetectTypes>
           <platformType>MIXIN</platformType>
           <platformType>NEOFORGE</platformType>
-          <platformType>MCP</platformType>
+          <platformType>MINECRAFT</platformType>
         </autoDetectTypes>
         <projectReimportVersion>1</projectReimportVersion>
       </configuration>
@@ -14,7 +14,7 @@
   </component>
   <component name="McpModuleSettings">
     <option name="minecraftVersion" value="1.21.1" />
-    <option name="platformVersion" value="21.1.250" />
+    <option name="platformVersion" value="21.1.252" />
     <option name="srgType" value="TSRG" />
   </component>
 </module>

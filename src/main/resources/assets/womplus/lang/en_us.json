@@ -7,21 +7,23 @@
   "weapon_category.epicfight.hollow_longsword": "Hollow Longsword",
   "weapon_category.epicfight.wom_greataxe": "Greataxes",
   "weapon_category.epicfight.blackstar": "Blackstar",
-  "epicfight.weapon_category.nova": "Nova",
+  "weapon_category.epicfight.nova": "Nova",
 
   "skill.womplus.evil_beam":"Evil Beam",
   "skill.womplus.evil_beam.tooltip":"Unleash a beam of demonic energy on your attackers!",
   "skill.womplus.annihilate":"Annihilate",
   "skill.womplus.annihilate.tooltip":"Yes This Section is Called Tooltip. What should I write here.. (^◕.◕^) ... Just Annihilate ur Enemies!",
   "skill.womplus.evil_punishment":"Evil Punishment",
-  "skill.womplus.evil_punishment.tooltip":"After every strike, perform a special attack to demonstrate your power of your evilness",
+  "skill.womplus.evil_punishment.tooltip":"After every strike, perform a special attack to demonstrate your power of your evilness. Have atleast 4 Stacks of Innate, sneak and use innate Skill to unleash a Burst of Corrupted Energy.",
   "skill.womplus.comet":"Comet",
   "skill.womplus.comet.tooltip":"Soar into the air and strike down upon your opponents with a devastating hit.",
   "skill.womplus.rahhh":"RRAAAAHHR",
   "skill.womplus.rahhh.tooltip":"\n\nGives effect that increases: \n  - Defence \n  - Attack Speed by 10% \n  - Stamina Regen \n  - Impact",
   "skill.womplus.astral_acceleration":"Astral Acceleration",
-  "skill.womplus.astral_acceleration.tooltip":"You are given a magical acceleration. You also gain Regeneration.",
+  "skill.womplus.astral_acceleration.tooltip":"You are given a magical acceleration. You also gain Regeneration. The Haste and Speed levels are increased by Sweeping Edge",
 
   "pack.wom_override.title": "WOM Capability Override",
-  "pack.womplus_trailpack.title": "WomPlus WeaponTrail Pack"
+  "pack.womplus_trailpack.title": "WomPlus WeaponTrail Pack",
+  "skill.womplus.devils_contract": "Devil's Contract",
+  "skill.womplus.devils_contract.tooltip": "\"Hell is empty and all devils are here.\"\n\nEvil Tachi / Antitheus Innate charges faster, you deal Wither Damage, be immune to Poison and Wither, but loose half of your Max HP."
 }

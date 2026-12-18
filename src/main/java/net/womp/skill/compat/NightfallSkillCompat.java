@@ -2,6 +2,7 @@ package net.womp.skill.compat;
 
 import com.hm.efn.gameasset.EFNSkills;
 import com.hm.efn.gameasset.animations.EFNSkillAnimations;
+import reascer.wom.gameasset.animations.weapons.AnimsNova;
 import net.neoforged.bus.api.IEventBus;
 import net.womp.gameassets.animation.WOMPAnimations;
 import net.womp.world.capabilities.item.WOMPWeaponCategories;
@@ -32,6 +33,28 @@ public class NightfallSkillCompat implements ICompatModule {
                 ).addGuardBreakMotion(WOMPWeaponCategories.EVIL_TACHI,
                         (i, p) -> WOMPAnimations.EVIL_ODACHI_NEUTRALIZED
                 ).addAdvancedGuardMotion(WOMPWeaponCategories.EVIL_TACHI,
+                        (i, p) -> List.of(EFNSkillAnimations.EFN_GUARD_ACTIVE_HIT1, EFNSkillAnimations.EFN_GUARD_ACTIVE_HIT2, EFNSkillAnimations.EFN_GUARD_ACTIVE_HIT3));
+
+                builder.addGuardMotion(
+                        WOMPWeaponCategories.WOM_GREATAXE,
+                        (i, p) -> WOMPAnimations.GREATAXE_ONEHAND_GUARD_HIT
+                ).addGuardBreakMotion(WOMPWeaponCategories.WOM_GREATAXE,
+                        (i, p) -> Animations.GREATSWORD_GUARD_BREAK);
+
+                builder.addGuardMotion(
+                        WOMPWeaponCategories.NOVA,
+                        (i, p) -> AnimsNova.NOVA_GUARD_HIT_1
+                ).addGuardBreakMotion(WOMPWeaponCategories.NOVA,
+                        (i, p) -> Animations.BIPED_COMMON_NEUTRALIZED
+                ).addAdvancedGuardMotion(WOMPWeaponCategories.NOVA,
+                        (i, p) -> List.of(EFNSkillAnimations.EFN_GUARD_ACTIVE_HIT1, EFNSkillAnimations.EFN_GUARD_ACTIVE_HIT2, EFNSkillAnimations.EFN_GUARD_ACTIVE_HIT3));
+
+                builder.addGuardMotion(
+                        WOMPWeaponCategories.BLACKSTAR,
+                        (i, p) -> Animations.SPEAR_GUARD_HIT
+                ).addGuardBreakMotion(WOMPWeaponCategories.BLACKSTAR,
+                        (i, p) -> Animations.BIPED_COMMON_NEUTRALIZED
+                ).addAdvancedGuardMotion(WOMPWeaponCategories.BLACKSTAR,
                         (i, p) -> List.of(EFNSkillAnimations.EFN_GUARD_ACTIVE_HIT1, EFNSkillAnimations.EFN_GUARD_ACTIVE_HIT2, EFNSkillAnimations.EFN_GUARD_ACTIVE_HIT3));
             }
         }

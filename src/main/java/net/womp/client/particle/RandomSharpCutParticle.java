@@ -21,7 +21,7 @@ public class RandomSharpCutParticle extends NoRenderParticle {
     }
 
     public static HitParticleType randomSlashHitParticleTYPE(){
-        int randomInt = (int)(Math.random() * (double)4.0F);
+        int randomInt = (int) (Math.random() * 5.0D);
         HitParticleType RandomHitParticle;
         switch (randomInt) {
             case 0 -> RandomHitParticle = WOMParticles.SHARPCUT_SLASH.get();
