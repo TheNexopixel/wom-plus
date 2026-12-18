@@ -4,6 +4,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.womp.WomPLUS;
 import net.womp.gameasset.animation.WOMPAnimations;
+import net.womp.skill.identity.devils_contract.DevilsContractSkill;
 import net.womp.skill.weapon_innate.AstralAccelerationSkill;
 import net.womp.skill.weapon_innate.EvilBeam;
 import net.womp.skill.weapon_innate.EvilPunishment;
@@ -13,6 +14,7 @@ import yesman.epicfight.api.forgeevent.SkillBuildEvent;
 import yesman.epicfight.api.utils.math.ValueModifier;
 import yesman.epicfight.skill.Skill;
 import yesman.epicfight.skill.SkillCategories;
+import yesman.epicfight.skill.passive.PassiveSkill;
 import yesman.epicfight.skill.weaponinnate.SimpleWeaponInnateSkill;
 import yesman.epicfight.skill.weaponinnate.WeaponInnateSkill;
 import yesman.epicfight.world.damagesource.EpicFightDamageTypeTags;
@@ -28,10 +30,15 @@ public class WOMPSkills {
     public static Skill ASTRAL_ACCELERATION;
     public static Skill ANNIHILATE;
     public static Skill RAAAHHH;
+    public static Skill DEVILS_CONTRACT;
 
     @SubscribeEvent
     public static void buildSkillEvent(SkillBuildEvent build){
         SkillBuildEvent.ModRegistryWorker modRegistry = build.createRegistryWorker(WomPLUS.MODID);
+
+        DEVILS_CONTRACT = modRegistry.build("devils_contract", DevilsContractSkill::new,
+                PassiveSkill.createPassiveBuilder()
+                        .setCategory(SkillCategories.IDENTITY));
 
 
         WeaponInnateSkill evilbeam = modRegistry.build("evil_beam", EvilBeam::new, EvilBeam.createSimpleWeaponInnateBuilder()

@@ -161,7 +161,7 @@ public class WOMPAnimations {
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> HOLLOW_GUARD_STANCE_AUTO4;
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> HOLLOW_GUARD_STANCE_AUTO5;
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> HOLLOW_GUARD_STANCE_AIRSLASH;
-    public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> HOLLOW_GUARD_STANCE_DASH;
+    public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> HOLLOW_GUARD_STANCE_PHALANX;
     public static AnimationManager.AnimationAccessor<BasicMultipleAttackAnimation> HOLLOW_GUARD_STANCE_COUNTER;
 
     public static AnimationManager.AnimationAccessor<StaticAnimation> HOLLOW_ONEHANDED_IDLE;
@@ -2870,7 +2870,7 @@ public class WOMPAnimations {
                 new StaticAnimation(0.12F, true, ac, biped));
 
         HOLLOW_GUARD_STANCE_AUTO1 = builder.nextAccessor("biped/combat/hollow_guard_stance_att1", (accessor) ->
-                new BasicMultipleAttackAnimation(0.12F, 0.21F, 0.35F, 0.5F, 0.83F, null, biped.get().toolR, accessor, biped)
+                new BasicMultipleAttackAnimation(0.12F, 0.21F, 0.45F, 0.6F, 0.7F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
                         .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(1.0F))
                         .addProperty(AnimationProperty.AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.adder(10F))
@@ -2878,7 +2878,7 @@ public class WOMPAnimations {
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true));
 
         HOLLOW_GUARD_STANCE_AUTO2 = builder.nextAccessor("biped/combat/hollow_guard_stance_att2", (accessor) ->
-                new BasicMultipleAttackAnimation(0.12F, 0.18F, 0.18F, 0.3F, 0.53F, WOMPCollider.SHIELD, biped.get().toolL, accessor, biped)
+                new BasicMultipleAttackAnimation(0.12F, 0.18F, 0.25F, 0.35F, 0.5F, WOMPCollider.SHIELD, biped.get().toolL, accessor, biped)
                         .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.HOLD)
                         .addProperty(AnimationProperty.AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLUNT_HIT_HARD.get())
                         .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND, EpicFightSounds.WHOOSH_BIG.get())
@@ -2889,7 +2889,7 @@ public class WOMPAnimations {
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true));
 
         HOLLOW_GUARD_STANCE_AUTO3 = builder.nextAccessor("biped/combat/hollow_guard_stance_att3", (accessor) ->
-                new BasicMultipleAttackAnimation(0.12F, 0.61F, 0.58F, 0.7F, 0.93F, null, biped.get().toolR, accessor, biped)
+                new BasicMultipleAttackAnimation(0.12F, 0.61F, 0.43F, 0.53F, 0.68F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AnimationProperty.AttackPhaseProperty.PARTICLE, EpicFightParticles.BLADE_RUSH_SKILL)
                         .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
                         .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(1.4F))
@@ -2898,10 +2898,10 @@ public class WOMPAnimations {
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true));
 
         HOLLOW_GUARD_STANCE_AUTO4 = builder.nextAccessor("biped/combat/hollow_guard_stance_att4", (accessor) ->
-                new BasicMultipleAttackAnimation(0.12F, 0.21F, 0.15F, 0.3F, 0.53F, WOMPCollider.SHIELD, biped.get().toolL, accessor, biped)
+                new BasicMultipleAttackAnimation(0.12F, 0.1F, 0.22F, 0.36F, 0.53F, WOMPCollider.SHIELD, biped.get().toolL, accessor, biped)
                         .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.HOLD)
                         .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.4F))
-                        .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.adder(5F))
+                        .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.adder(7F))
                         .addProperty(AnimationProperty.AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLUNT_HIT_HARD.get())
                         .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND, EpicFightSounds.WHOOSH_BIG.get())
                         .addProperty(AnimationProperty.AttackPhaseProperty.PARTICLE, EpicFightParticles.HIT_BLUNT)
@@ -2910,7 +2910,7 @@ public class WOMPAnimations {
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true));
 
         HOLLOW_GUARD_STANCE_AUTO5 = builder.nextAccessor("biped/combat/hollow_guard_stance_att5", (accessor) ->
-                new BasicMultipleAttackAnimation(0.12F, 0.61F, 0.5F, 0.75F, 1.33F, null, biped.get().toolR, accessor, biped)
+                new BasicMultipleAttackAnimation(0.12F, 0.41F, 0.43F, 0.55F, 0.9F, null, biped.get().toolR, accessor, biped)
                         .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
                         .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(1.4F))
                         .addProperty(AnimationProperty.AttackPhaseProperty.ARMOR_NEGATION_MODIFIER, ValueModifier.adder(20F))
@@ -2925,7 +2925,7 @@ public class WOMPAnimations {
                         .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.1F)
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true));
 
-        HOLLOW_GUARD_STANCE_DASH = builder.nextAccessor("biped/combat/hollow_guard_stance_phalanx", (accessor) ->
+        HOLLOW_GUARD_STANCE_PHALANX = builder.nextAccessor("biped/combat/hollow_guard_stance_phalanx", (accessor) ->
                 new BasicMultipleAttackAnimation(0.12F, accessor, biped,
                         new AttackAnimation.Phase(0.0f, 0.2f, 0.2f, 0.3f, 1f, 0.3f,
                                 InteractionHand.MAIN_HAND, biped.get().toolL, WOMPCollider.SHIELD)
@@ -2963,16 +2963,7 @@ public class WOMPAnimations {
                                 .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(0.9f))
                                 .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.SHORT),
 
-                        new AttackAnimation.Phase(0.7f, 0.7f, 0.7f, 0.78f, 1f, 0.78f,
-                                InteractionHand.MAIN_HAND, biped.get().toolL, WOMPCollider.SHIELD)
-                                .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.2f))
-                                .addProperty(AnimationProperty.AttackPhaseProperty.HIT_SOUND, EpicFightSounds.BLUNT_HIT.get())
-                                .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND, EpicFightSounds.WHOOSH_BIG.get())
-                                .addProperty(AnimationProperty.AttackPhaseProperty.PARTICLE, EpicFightParticles.HIT_BLUNT)
-                                .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(0.9f))
-                                .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.SHORT),
-
-                        new AttackAnimation.Phase(0.78f, 1.9f, 0.78f, 0.9f, 1f, 5.48f,
+                        new AttackAnimation.Phase(0.78f, 1.9f, 0.75f, 0.83f, 1f, 5.48f,
                                 InteractionHand.MAIN_HAND, biped.get().toolL, WOMPCollider.SHIELD)
                                 .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.50f))
                                 .addProperty(AnimationProperty.AttackPhaseProperty.STUN_TYPE, StunType.NONE)
@@ -2981,7 +2972,7 @@ public class WOMPAnimations {
                                 .addProperty(AnimationProperty.AttackPhaseProperty.PARTICLE, EpicFightParticles.HIT_BLUNT)
                                 .addProperty(AnimationProperty.AttackPhaseProperty.IMPACT_MODIFIER, ValueModifier.setter(1))
                 )
-                        .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.1F)
+                        .addProperty(AnimationProperty.AttackAnimationProperty.BASIS_ATTACK_SPEED, 1.3F)
                         .addProperty(AnimationProperty.AttackAnimationProperty.FIXED_MOVE_DISTANCE, true)
                         .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true)
         );

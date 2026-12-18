@@ -12,9 +12,13 @@ import yesman.epicfight.api.animation.property.AnimationEvent;
 import yesman.epicfight.gameasset.Armatures;
 import yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch;
 
+
 public final class WingParticles {
     private static final Vec3 SHOULDER = new Vec3(0.1D, 0.25D, 0.15D);
     private static final Vec3 ARM_FOLDED = new Vec3(0.3D, 0.5D, 0.35D);
+    private static final double WING_SIZE = 1.3D;
+    private static final double FEATHER_LENGTH = 1.3D;
+
     private static final Vec3 ARM_OPEN = new Vec3(0.9D, 0.8D, 0.25D);
     private static final Vec3[] FEATHERS_FOLDED = {
             new Vec3(0.15D, -0.7D, 0.3D),
@@ -51,7 +55,10 @@ public final class WingParticles {
         LivingEntity entity = patch.getOriginal();
         RandomSource random = entity.getRandom();
 
-        for (int i = 0; i < density; i++) {
+        double size = WING_SIZE * entity.getBbHeight() / 1.8D;
+        int count = Math.max(1, Mth.ceil(density * size));
+
+        for (int i = 0; i < count; i++) {
             float partialTick = random.nextFloat();
             Vec3 anchor = JointTrack.getJoint(entity, joint, partialTick);
             if (anchor == null) return;
@@ -64,11 +71,11 @@ public final class WingParticles {
             for (int side = -1; side <= 1; side += 2) {
                 Vec3 arm = rotate(ARM_FOLDED.lerp(ARM_OPEN, open), armSwing);
                 Vec3 wrist = SHOULDER.add(arm);
-                emit(entity, anchor, SHOULDER, arm, side, patch, partialTick, particle, spread, speed);
+                emit(entity, anchor, SHOULDER, arm, side, patch, partialTick, size, particle, spread, speed);
 
                 for (int f = 0; f < FEATHERS_OPEN.length; f++) {
-                    Vec3 feather = rotate(FEATHERS_FOLDED[f].lerp(FEATHERS_OPEN[f], open), featherSwing);
-                    emit(entity, anchor, wrist, feather, side, patch, partialTick, particle, spread, speed);
+                    Vec3 feather = rotate(FEATHERS_FOLDED[f].lerp(FEATHERS_OPEN[f], open), featherSwing).scale(FEATHER_LENGTH);
+                    emit(entity, anchor, wrist, feather, side, patch, partialTick, size, particle, spread, speed);
                 }
             }
         }
@@ -90,16 +97,16 @@ public final class WingParticles {
     }
 
     private static void emit(LivingEntity entity, Vec3 anchor, Vec3 start, Vec3 bone, int side,
-                             LivingEntityPatch<?> patch, float partialTick,
+                             LivingEntityPatch<?> patch, float partialTick, double size,
                              ParticleOptions particle, double spread, double speed) {
         RandomSource random = entity.getRandom();
-        Vec3 local = start.add(bone.scale(random.nextDouble()));
+        Vec3 local = start.add(bone.scale(random.nextDouble())).scale(size);
         Vec3 pos = JointTrack.bodyToWorld(patch, new Vec3(local.x * side, local.y, local.z), partialTick).add(anchor);
 
         entity.level().addParticle(particle,
-                pos.x + random.nextGaussian() * spread,
-                pos.y + random.nextGaussian() * spread,
-                pos.z + random.nextGaussian() * spread,
+                pos.x + random.nextGaussian() * spread * size,
+                pos.y + random.nextGaussian() * spread * size,
+                pos.z + random.nextGaussian() * spread * size,
                 random.nextGaussian() * speed,
                 random.nextGaussian() * speed - random.nextDouble() * 0.05D,
                 random.nextGaussian() * speed);

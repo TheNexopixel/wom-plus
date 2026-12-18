@@ -5,24 +5,40 @@ import net.shelmarow.combat_evolution.api.event.RegisterCustomExecutionEvent;
 import net.shelmarow.combat_evolution.execution.ExecutionTypeManager;
 import reascer.wom.main.WeaponsOfMinecraft;
 import yesman.epicfight.compat.ICompatModule;
-import yesman.epicfight.world.capabilities.item.CapabilityItem.Styles;
-import yesman.epicfight.world.capabilities.item.Style;
+import yesman.epicfight.world.capabilities.item.CapabilityItem;
 
 public class CombatEvolutionCompat implements ICompatModule {
 
     public static void registerExecution(RegisterCustomExecutionEvent event) {
-        WOMPExecution.registerAll(event);
+        event.registerExecutionByItem(WeaponsOfMinecraft.identifier("blackstar"), CapabilityItem.Styles.TWO_HAND,
+                WOMPExecutionTypes.BLACKSTAR);
 
-        useDefault(event, ExecutionTypeManager.COLOSSALSWORD_TYPE, Styles.TWO_HAND,
-                "iron_greataxe", "golden_greataxe", "diamond_greataxe", "netherite_greataxe");
-        useDefault(event, ExecutionTypeManager.COLOSSALSWORD_TYPE, Styles.ONE_HAND, "hollow_longsword");
-    }
+        event.registerExecutionByItem(WeaponsOfMinecraft.identifier("nova"), CapabilityItem.Styles.TWO_HAND,
+                WOMPExecutionTypes.NOVA_DUAL);
 
-    private static void useDefault(RegisterCustomExecutionEvent event, ExecutionTypeManager.Type type,
-                                   Style style, String... items) {
-        for (String item : items) {
-            event.registerExecutionByItem(WeaponsOfMinecraft.identifier(item), style, type);
-        }
+        event.registerExecutionByItem(WeaponsOfMinecraft.identifier("evil_tachi"), CapabilityItem.Styles.TWO_HAND,
+                WOMPExecutionTypes.EVIL_ODACHI);
+
+        event.registerExecutionByItem(WeaponsOfMinecraft.identifier("iron_greataxe"), CapabilityItem.Styles.OCHS,
+                WOMPExecutionTypes.GREATAXE_DUAL);
+        event.registerExecutionByItem(WeaponsOfMinecraft.identifier("golden_greataxe"), CapabilityItem.Styles.OCHS,
+                WOMPExecutionTypes.GREATAXE_DUAL);
+        event.registerExecutionByItem(WeaponsOfMinecraft.identifier("diamond_greataxe"), CapabilityItem.Styles.OCHS,
+                WOMPExecutionTypes.GREATAXE_DUAL);
+        event.registerExecutionByItem(WeaponsOfMinecraft.identifier("netherite_greataxe"), CapabilityItem.Styles.OCHS,
+                WOMPExecutionTypes.GREATAXE_DUAL);
+
+        event.registerExecutionByItem(WeaponsOfMinecraft.identifier("iron_greataxe"), CapabilityItem.Styles.TWO_HAND,
+                ExecutionTypeManager.COLOSSALSWORD_TYPE);
+        event.registerExecutionByItem(WeaponsOfMinecraft.identifier("golden_greataxe"), CapabilityItem.Styles.TWO_HAND,
+                ExecutionTypeManager.COLOSSALSWORD_TYPE);
+        event.registerExecutionByItem(WeaponsOfMinecraft.identifier("diamond_greataxe"), CapabilityItem.Styles.TWO_HAND,
+                ExecutionTypeManager.COLOSSALSWORD_TYPE);
+        event.registerExecutionByItem(WeaponsOfMinecraft.identifier("netherite_greataxe"), CapabilityItem.Styles.TWO_HAND,
+                ExecutionTypeManager.COLOSSALSWORD_TYPE);
+
+        event.registerExecutionByItem(WeaponsOfMinecraft.identifier("hollow_longsword"), CapabilityItem.Styles.ONE_HAND,
+                ExecutionTypeManager.COLOSSALSWORD_TYPE);
     }
 
     @Override
@@ -31,7 +47,9 @@ public class CombatEvolutionCompat implements ICompatModule {
     }
 
     @Override
-    public void onForgeEventBus(IEventBus bus) {}
+    public void onForgeEventBus(IEventBus bus) {
+        bus.addListener(ExecutionEffects::rememberTarget);
+    }
 
     @Override
     public void onModEventBusClient(IEventBus bus) {}

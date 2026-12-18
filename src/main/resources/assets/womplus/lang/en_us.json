@@ -19,5 +19,7 @@
   "skill.womplus.comet.tooltip":"Soar into the air and strike down upon your opponents with a devastating hit.",
   "skill.womplus.rahhh.tooltip":"\n\nGives effect that increases: \n  - Defence \n  - Attack Speed by 10% \n  - Stamina Regen \n  - Impact",
   "pack.wom_override.title": "WOM Capability Override",
-  "pack.womplus_trailpack.title": "WomPlus WeaponTrail Pack"
+  "pack.womplus_trailpack.title": "WomPlus WeaponTrail Pack",
+  "skill.womplus.devils_contract": "Devil's Contract",
+  "skill.womplus.devils_contract.tooltip": "\"Hell is empty and all devils are here.\"\n\nEvil Tachi / Antitheus Innate charges faster, you deal Wither Damage, be immune to Poison and Wither, but loose half of your Max HP."
 }
