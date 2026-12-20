@@ -22,5 +22,7 @@
   "skill.womplus.comet.tooltip":"流星の如く高く舞い、隕石の如く敵を潰してやろう！",
   "skill.womplus.rahhh.tooltip":"\n\nとんでもない発狂により、使用者は衝撃吸収V、攻撃速度10%上昇、スタミナ回復量、衝撃バフを得る。\nストレス解消のための発狂は大事だね？",
   "pack.wom_override.title": "WoMの機能を拡張し上書きします。e",
-  "pack.womplus_trailpack.title": "WoMPlus ウェポントレイルパック"
+  "pack.womplus_trailpack.title": "WoMPlus ウェポントレイルパック",
+  "skill.womplus.devils_contract": "悪魔との契約",
+  "skill.womplus.devils_contract.tooltip": "\"生き地獄\"\n\nアンチテウスと蝕まれた大太刀のスキルチャージ効率が上がる。\n\nまた、攻撃時にどの武器でも衰弱効果を与えられるほか、毒と衰弱ダメージを受けなくなる。\nペナルティとして最大HPが半分になる"
 }
